@@ -61,6 +61,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .match-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:640px}
 .match-option{width:100%;padding:10%;touch-action:manipulation}
 .match-target svg,.match-option svg{width:82%;height:auto;pointer-events:none}
+.match-letter{font-size:clamp(82px,23vw,170px);font-weight:900;line-height:1;color:#49576b;pointer-events:none}
+.match-option .match-letter{font-size:clamp(42px,12vw,84px)}
 .match-option.good{border-color:#74c69d;background:#e5f7e8;transform:scale(1.05)}
 .match-option.retry{animation:wiggle .25s ease}
 @keyframes wiggle{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
@@ -70,8 +72,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 </style>
 </head>
 <body>
-<main id="menuScreen" class="screen active"><div class="home"><header class="home-head"><h1>Pequejuegos</h1></header><div class="grid"><button class="card" id="openDraw"><span class="icon">🎨</span><span class="label">Dibujos</span></button><button class="card" id="openShapes"><span class="icon">🔴 ⭐</span><span class="label">Formas</span></button></div></div></main>
-<section id="shapesScreen" class="screen"><div class="match"><header class="paint-head"><button class="action" id="shapesBack" aria-label="Inicio">⌂ Inicio</button><h1>Formas</h1><span></span></header><div id="matchTarget" class="match-target"></div><div id="matchMessage" class="message" aria-live="polite">¿Cuál es igual?</div><div id="matchOptions" class="match-options"></div></div></section>
+<main id="menuScreen" class="screen active"><div class="home"><header class="home-head"><h1>Pequejuegos</h1></header><div class="grid"><button class="card" id="openDraw"><span class="icon">🎨</span><span class="label">Dibujos</span></button><button class="card" id="openShapes"><span class="icon">🔴 ⭐</span><span class="label">Formas</span></button><button class="card" id="openVowels"><span class="icon">🔤</span><span class="label">Vocales</span></button><button class="card" id="openAlphabet"><span class="icon">🔠</span><span class="label">Abecedario</span></button></div></div></main>
+<section id="shapesScreen" class="screen"><div class="match"><header class="paint-head"><button class="action" id="shapesBack" aria-label="Inicio">⌂ Inicio</button><h1 id="matchTitle">Formas</h1><span></span></header><div id="matchTarget" class="match-target"></div><div id="matchMessage" class="message" aria-live="polite">¿Cuál es igual?</div><div id="matchOptions" class="match-options"></div></div></section>
 <main id="homeScreen" class="screen">
   <div class="home">
     <button class="action" id="drawBack">⌂ Inicio</button><header class="home-head"><h1>🎨 ¿Qué quieres pintar?</h1><p>Elige un dibujo para empezar</p></header>
@@ -244,7 +246,8 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 <script>
 (function(){
 var menu=document.getElementById('menuScreen'),draw=document.getElementById('homeScreen'),game=document.getElementById('shapesScreen'),target=document.getElementById('matchTarget'),options=document.getElementById('matchOptions'),msg=document.getElementById('matchMessage');
-var forms=['cuadrado','círculo','estrella','corazón','triángulo','rombo'];
+var forms=['cuadrado','círculo','estrella','corazón','triángulo','rombo'],vowels=['A','E','I','O','U'],alphabet='ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
+var activity='forms';
 var palette=Array.from(document.querySelectorAll('[data-color]')).map(function(b){return {hex:b.dataset.color,name:b.getAttribute('aria-label')};});
 var streak=0,level=0,locked=false,timer=null,last='',audio=null;
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),v=a[i];a[i]=a[j];a[j]=v;}return a;}
@@ -260,16 +263,34 @@ var scrapeSource=null,scrapeGain=null,scrapeFilter=null,scrapeBuffer=null;
 function startScrape(){try{var a=audioContext();if(!a||scrapeSource)return;if(!scrapeBuffer){scrapeBuffer=a.createBuffer(1,a.sampleRate,a.sampleRate);var data=scrapeBuffer.getChannelData(0);for(var i=0;i<data.length;i++)data[i]=Math.random()*2-1;}scrapeSource=a.createBufferSource();scrapeSource.buffer=scrapeBuffer;scrapeSource.loop=true;scrapeFilter=a.createBiquadFilter();scrapeFilter.type='bandpass';scrapeFilter.frequency.value=950;scrapeFilter.Q.value=.7;scrapeGain=a.createGain();scrapeGain.gain.setValueAtTime(.0001,a.currentTime);scrapeGain.gain.exponentialRampToValueAtTime(.018,a.currentTime+.06);scrapeSource.connect(scrapeFilter);scrapeFilter.connect(scrapeGain);scrapeGain.connect(a.destination);scrapeSource.start();}catch(e){scrapeSource=null;}}
 function stopScrape(){if(!scrapeSource)return;try{var a=audio; scrapeGain.gain.cancelScheduledValues(a.currentTime);scrapeGain.gain.setTargetAtTime(.0001,a.currentTime,.035);scrapeSource.stop(a.currentTime+.16);}catch(e){}scrapeSource=null;scrapeGain=null;scrapeFilter=null;}
 window.pequejuegosSounds={backgroundError:backgroundError,startScrape:startScrape,stopScrape:stopScrape};
-function round(){if(!game.classList.contains('active'))return;locked=false;msg.textContent='¿Cuál es igual?';var f,c;do{f=pick(forms.map(function(_,i){return i;}));c=pick(palette.map(function(_,i){return i;}));}while(f+':'+c===last);last=f+':'+c;
-var fs=shuffle(forms.map(function(_,i){return i;}).filter(function(i){return i!==f;})),cs=shuffle(palette.map(function(_,i){return i;}).filter(function(i){return i!==c;}));
-var answers=[[f,c]];if(level===0){fs.slice(0,3).forEach(function(i){answers.push([i,c]);});}else if(level===1){cs.slice(0,3).forEach(function(i){answers.push([f,i]);});}else{answers.push([f,cs[0]],[fs[0],c],[fs[1],cs[1]]);}
-target.innerHTML=svg(f,c);target.setAttribute('aria-label',forms[f]+' '+palette[c].name);target.setAttribute('role','img');options.innerHTML='';
-shuffle(answers).forEach(function(a){var b=document.createElement('button');b.className='match-option';b.setAttribute('aria-label',forms[a[0]]+' '+palette[a[1]].name);b.innerHTML=svg(a[0],a[1]);b.addEventListener('click',function(){if(locked)return;if(a[0]===f&&a[1]===c){locked=true;b.classList.add('good');msg.textContent='¡Muy bien! ⭐';chime();streak++;if(streak>=5){level=Math.min(2,level+1);streak=0;}timer=setTimeout(round,1000);}else{wrongAnswer();streak=0;msg.textContent='¡Prueba otra vez!';b.classList.remove('retry');void b.offsetWidth;b.classList.add('retry');}});options.appendChild(b);});}
+function showAnswer(correct,isRight){
+  if(locked)return;
+  if(isRight){locked=true;correct.classList.add('good');msg.textContent='¡Muy bien! ⭐';chime();streak++;if(streak>=5){level=Math.min(2,level+1);streak=0;}timer=setTimeout(round,1000);}
+  else{wrongAnswer();streak=0;msg.textContent='¡Prueba otra vez!';correct.classList.remove('retry');void correct.offsetWidth;correct.classList.add('retry');}
+}
+function roundForms(){
+  if(!game.classList.contains('active'))return;locked=false;msg.textContent='¿Cuál es igual?';
+  var f,c;do{f=pick(forms.map(function(_,i){return i;}));c=pick(palette.map(function(_,i){return i;}));}while(f+':'+c===last);last=f+':'+c;
+  var fs=shuffle(forms.map(function(_,i){return i;}).filter(function(i){return i!==f;})),cs=shuffle(palette.map(function(_,i){return i;}).filter(function(i){return i!==c;}));
+  var answers=[[f,c]];if(level===0){fs.slice(0,3).forEach(function(i){answers.push([i,c]);});}else if(level===1){cs.slice(0,3).forEach(function(i){answers.push([f,i]);});}else{answers.push([f,cs[0]],[fs[0],c],[fs[1],cs[1]]);}
+  target.innerHTML=svg(f,c);target.setAttribute('aria-label',forms[f]+' '+palette[c].name);target.setAttribute('role','img');options.innerHTML='';
+  shuffle(answers).forEach(function(a){var b=document.createElement('button');b.className='match-option';b.setAttribute('aria-label',forms[a[0]]+' '+palette[a[1]].name);b.innerHTML=svg(a[0],a[1]);b.addEventListener('click',function(){showAnswer(b,a[0]===f&&a[1]===c);});options.appendChild(b);});
+}
+function roundLetters(){
+  if(!game.classList.contains('active'))return;locked=false;msg.textContent=activity==='vowels'?'Busca la misma vocal':'Busca la misma letra';
+  var letters=activity==='vowels'?vowels:alphabet,letter=pick(letters),wrong=shuffle(letters.filter(function(value){return value!==letter;})).slice(0,3),answers=shuffle([letter].concat(wrong));
+  target.innerHTML='<span class="match-letter">'+letter+'</span>';target.setAttribute('aria-label','Letra '+letter);target.setAttribute('role','img');options.innerHTML='';
+  answers.forEach(function(value){var b=document.createElement('button');b.className='match-option';b.setAttribute('aria-label','Letra '+value);b.innerHTML='<span class="match-letter">'+value+'</span>';b.addEventListener('click',function(){showAnswer(b,value===letter);});options.appendChild(b);});
+}
+function round(){if(activity==='forms')roundForms();else roundLetters();}
+function startActivity(name){activity=name;level=0;streak=0;document.getElementById('matchTitle').textContent=name==='forms'?'Formas':name==='vowels'?'Vocales':'Abecedario';show(game);round();}
 document.getElementById('openDraw').onclick=function(){show(draw);};
 document.getElementById('drawBack').onclick=function(){show(menu);};
 document.getElementById('shapesBack').onclick=function(){show(menu);};
 game.addEventListener('click',function(e){if(!e.target.closest('.match-option')&&!e.target.closest('#shapesBack'))backgroundError();});
-document.getElementById('openShapes').onclick=function(){show(game);level=0;streak=0;round();};
+document.getElementById('openShapes').onclick=function(){startActivity('forms');};
+document.getElementById('openVowels').onclick=function(){startActivity('vowels');};
+document.getElementById('openAlphabet').onclick=function(){startActivity('alphabet');};
 })();
 </script></body>
 </html>
