@@ -1,19 +1,29 @@
-const CACHE_NAME='pequejuegos-shell-v6';
-const APP_SHELL=['/','/audio.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png'];
+const PREFIX='pequejuegos-shell-';
+const CACHE_NAME=PREFIX+'v7';
+const APP_SHELL=[
+  '/', '/style.css', '/app.js', '/art.js', '/drawings.js', '/audio.js?v=7',
+  '/fonts/nunito.woff2', '/manifest.webmanifest', '/icons/icon-192.png',
+  '/icons/icon-512.png', '/icons/apple-touch-icon.png'
+];
+
 self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE_NAME)
+    .then(cache=>cache.addAll(APP_SHELL.map(url=>new Request(url,{cache:'reload'}))))
+    .then(()=>self.skipWaiting()));
 });
+
 self.addEventListener('activate',event=>{
-  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));
+  event.waitUntil(caches.keys()
+    .then(keys=>Promise.all(keys.filter(key=>key.startsWith(PREFIX) && key!==CACHE_NAME)
+      .map(key=>caches.delete(key))))
+    .then(()=>self.clients.claim()));
 });
+
 self.addEventListener('fetch',event=>{
   const request=event.request;
-  if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
+  if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin) return;
   if(request.mode==='navigate'){
-    event.respondWith(fetch(request).then(response=>{
-      if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.put('/',copy)).catch(()=>{}));}
-      return response;
-    }).catch(()=>caches.match('/')));
+    event.respondWith(fetch(request).catch(()=>caches.match('/')));
   }else{
     event.respondWith(caches.match(request).then(cached=>cached||fetch(request)));
   }

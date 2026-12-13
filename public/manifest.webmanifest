@@ -1,13 +1,14 @@
 {
-  "name": "Pequejuegos: Pinto y juego",
+  "name": "Pequejuegos",
   "short_name": "Pequejuegos",
-  "description": "Dibujos para pintar y pequeños puzles.",
+  "description": "Dibujos para colorear, puzles y juegos de formas, vocales, letras y números.",
+  "lang": "es",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#fff7e9",
-  "theme_color": "#fff7e9",
+  "background_color": "#82d8ff",
+  "theme_color": "#82d8ff",
   "icons": [
     {
       "src": "/icons/icon-192.png",

@@ -1,308 +1,79 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#fff7e9">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
-<meta name="apple-mobile-web-app-title" content="Pequejuegos">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Mis juegos</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,sans-serif;background:#fff7e9;color:#344054;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
-button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
-.screen{display:none;min-height:100vh}.screen.active{display:block}
-.home{width:min(100%,1040px);margin:auto;padding:24px}
-.home-head{text-align:center;padding:12px 0 22px}
-.home-head h1{font-size:clamp(30px,6vw,48px);margin:0 0 8px}
-.home-head p{font-size:clamp(18px,3vw,23px);margin:0;color:#687386}
-#soundToggle{font-size:16px;padding:8px 14px;margin-top:2px;white-space:nowrap}
-#soundToggle[aria-pressed="false"]{color:#687386;background:#f6f1e8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px}
-.card{display:flex;min-height:158px;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:24px;background:#fff;box-shadow:0 5px 0 #e7ddcc,0 9px 22px #d5c9b455;padding:16px;transition:transform .12s,box-shadow .12s}
-.card:active{transform:translateY(3px);box-shadow:0 2px 0 #e7ddcc}
-.card .icon{font-size:clamp(52px,9vw,72px);line-height:1}
-.card .label{font-size:21px;font-weight:750}
-.paint{width:min(100%,900px);margin:auto;padding:12px 18px 22px}
-.paint-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
-.paint-head h1{font-size:clamp(22px,4vw,34px);margin:0;text-align:center;white-space:nowrap}
-.action{border-radius:20px;background:#fff;box-shadow:0 3px 0 #e7ddcc;padding:10px 16px;font-size:clamp(16px,2.8vw,21px);font-weight:700}
-.action:last-child{justify-self:end}
-.message{text-align:center;font-size:22px;font-weight:700;padding:12px 4px}
-.stage{width:min(92vw,780px);margin:0 auto;position:relative;aspect-ratio:4/3;background:white;border-radius:25px;overflow:hidden;box-shadow:0 8px 24px #d5c9b477}
-.stage.puzzle-mode{width:min(92vw,600px);aspect-ratio:2/3}
-@media(max-height:650px){.stage.puzzle-mode{width:min(44vh,78vw);max-height:none}}
-@media(max-height:500px){.stage.puzzle-mode{width:min(38vh,70vw)}}
-canvas{display:block;width:100%;height:100%;touch-action:none}
-.bottom{display:grid!important;grid-template-columns:repeat(4,52px);grid-template-rows:52px 52px auto;grid-auto-flow:row;gap:10px;justify-content:center;align-items:center;padding:14px 0}
-.color{box-sizing:border-box;width:52px;height:52px;min-width:52px;aspect-ratio:1;flex:0 0 52px;justify-self:center;border-radius:50%;padding:0;border:5px solid white;box-shadow:0 2px 6px #999}
-.color.selected{outline:4px solid #344054}
-#done{grid-column:1/-1;justify-self:center;border-radius:20px;background:#fff;box-shadow:0 3px 0 #e7ddcc;padding:10px 17px;font-size:19px;font-weight:700}
-#puzzle{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:space-between;gap:2%;padding:3%}
-.puzzle-board{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.5%;width:min(94%,560px);aspect-ratio:4/3;flex:none;margin:auto auto 0;overflow:hidden;border-radius:14px}
-.puzzle-board::before{content:"";position:absolute;z-index:0;inset:0;background-image:var(--puzzle-preview);background-size:100% 100%;background-position:center;filter:blur(3px);opacity:.55;pointer-events:none}
-.target{position:relative;z-index:1;min-width:0;min-height:0;border:3px dashed #b4c3d1;border-radius:14px;background:rgba(238,244,248,.38);box-shadow:inset 0 1px 5px #8796a622}
-.puzzle-tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.5%;width:min(94%,560px);aspect-ratio:4/3;flex:none;margin:0 auto}
-.puzzle-piece{position:relative;width:100%;height:100%;padding:3px;border:3px solid white;border-radius:12px;background:#fff;box-shadow:0 3px 9px #34405455;touch-action:none;user-select:none;cursor:grab;z-index:1}
-.puzzle-piece.dragging{z-index:15;box-shadow:0 8px 18px #34405466;cursor:grabbing}
-.puzzle-piece canvas{width:100%;height:100%;border-radius:7px;pointer-events:none}
-.target .puzzle-piece{position:absolute;inset:0;width:100%;height:100%;max-width:none;padding:2px;cursor:default;z-index:2}
-@media(max-width:520px){#puzzle{gap:2%;padding:2%}.puzzle-board,.puzzle-tray{width:98%;gap:1.5%}.target{border-width:2px;border-radius:9px}.puzzle-piece{padding:2px;border-radius:8px}}
-#celebrate{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#fff9;font-size:70px;z-index:20;pointer-events:none}
-@media(max-width:520px){.home{padding:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{min-height:138px}.paint{padding:8px}.paint-head{gap:5px}.action{padding:9px 10px}.bottom{grid-template-columns:repeat(4,45px);grid-template-rows:45px 45px auto;gap:8px}.color{width:45px;height:45px;min-width:45px;flex-basis:45px}}
-@media(max-height:650px){.home{padding:10px}.home-head{padding:0 0 10px}.home-head h1{font-size:30px}.card{min-height:110px}.card .icon{font-size:48px}.paint{padding:4px 10px}.message{padding:4px}.stage{width:min(74vw,680px);max-height:67vh}.color{width:42px;height:42px}}
-
-.match{width:min(100%,760px);margin:auto;padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.match .paint-head{width:100%}
-.match-target,.match-option{background:white;border-radius:22px;box-shadow:0 4px 0 #e7ddcc;display:grid;place-items:center;aspect-ratio:1;border:3px solid transparent}
-.match-target{width:min(44vw,210px,32vh)}
-.match-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:640px}
-.match-option{width:100%;padding:10%;touch-action:manipulation}
-.match-target svg,.match-option svg{width:82%;height:auto;pointer-events:none}
-.match-letter{font-size:clamp(82px,23vw,170px);font-weight:900;line-height:1;color:#49576b;pointer-events:none}
-.match-option .match-letter{font-size:clamp(42px,12vw,84px)}
-.match-option.good{border-color:#74c69d;background:#e5f7e8;transform:scale(1.05)}
-.match-option.retry{animation:wiggle .25s ease}
-@keyframes wiggle{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-@media(max-width:520px) and (orientation:portrait){.match-options{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}.match-option{max-height:19vh}}
-@media(max-height:500px){.match{gap:4px;padding:4px 12px}.match-options{max-width: min(85vw, 64vh + 200px)}.match-option{max-height:32vh}.match .message{font-size:18px}}
-@media(prefers-reduced-motion:reduce){.match-option.retry{animation:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#82d8ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pequejuegos">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <title>Pequejuegos</title>
 </head>
 <body>
-<main id="menuScreen" class="screen active"><div class="home"><header class="home-head"><h1>Pequejuegos</h1><button class="action" id="soundToggle" type="button" aria-label="Sonido" aria-pressed="true">🔊 Sonido</button></header><div class="grid"><button class="card" id="openDraw"><span class="icon">🎨</span><span class="label">Dibujos</span></button><button class="card" id="openShapes"><span class="icon">🔴 ⭐</span><span class="label">Formas</span></button><button class="card" id="openVowels"><span class="icon">🔤</span><span class="label">Vocales</span></button><button class="card" id="openAlphabet"><span class="icon">🔠</span><span class="label">Abecedario</span></button><button class="card" id="openNumbers"><span class="icon">🔢</span><span class="label">Números</span></button></div></div></main>
-<section id="shapesScreen" class="screen"><div class="match"><header class="paint-head"><button class="action" id="shapesBack" aria-label="Inicio">⌂ Inicio</button><h1 id="matchTitle">Formas</h1><span></span></header><div id="matchTarget" class="match-target"></div><div id="matchMessage" class="message" aria-live="polite">¿Cuál es igual?</div><div id="matchOptions" class="match-options"></div></div></section>
-<main id="homeScreen" class="screen">
-  <div class="home">
-    <button class="action" id="drawBack">⌂ Inicio</button><header class="home-head"><h1>🎨 ¿Qué quieres pintar?</h1><p>Elige un dibujo para empezar</p></header>
-    <div class="grid">
-      <button class="card" data-shape="cat"><span class="icon">🐱</span><span class="label">Gato</span></button>
-      <button class="card" data-shape="fish"><span class="icon">🐟</span><span class="label">Pez</span></button>
-      <button class="card" data-shape="flower"><span class="icon">🌼</span><span class="label">Flor</span></button>
-      <button class="card" data-shape="dog"><span class="icon">🐶</span><span class="label">Perro</span></button>
-      <button class="card" data-shape="robot"><span class="icon">🤖</span><span class="label">Robot</span></button>
-      <button class="card" data-shape="tree"><span class="icon">🌳</span><span class="label">Árbol</span></button>
-      <button class="card" data-shape="car"><span class="icon">🚗</span><span class="label">Coche</span></button>
-      <button class="card" data-shape="sun"><span class="icon">☀️</span><span class="label">Sol</span></button>
-      <button class="card" data-shape="cloud"><span class="icon">☁️</span><span class="label">Nube</span></button>
-      <button class="card" data-shape="mountain"><span class="icon">⛰️</span><span class="label">Montaña</span></button>
-      <button class="card" data-shape="house"><span class="icon">🏠</span><span class="label">Casa</span></button>
-      <button class="card" data-shape="bus"><span class="icon">🚌</span><span class="label">Autobús</span></button>
-    </div>
-  </div>
-</main>
-<section id="paintScreen" class="screen">
-  <div class="paint">
-    <header class="paint-head"><button class="action" id="homeBtn">‹ Dibujos</button><h1>🎨 Pinto y juego</h1><button class="action" id="reset">↻ Borrar</button></header>
-    <div class="message" id="message">¡Pinta con el dedo!</div>
-    <div class="stage" id="stage"><canvas id="canvas" width="800" height="600"></canvas><div id="puzzle"></div><div id="celebrate">🎉 ⭐ 🎉</div></div>
-    <div class="bottom" id="bottom">
-      <button class="color selected" data-color="#f4a261" style="background:#f4a261" aria-label="Naranja"></button>
-      <button class="color" data-color="#ec6aa7" style="background:#ec6aa7" aria-label="Magenta"></button>
-      <button class="color" data-color="#74c69d" style="background:#74c69d" aria-label="Verde"></button>
-      <button class="color" data-color="#80bfff" style="background:#80bfff" aria-label="Azul"></button>
-      <button class="color" data-color="#bd93f9" style="background:#bd93f9" aria-label="Lila"></button>
-      <button class="color" data-color="#f8c4d4" style="background:#f8c4d4" aria-label="Rosa pálido"></button>
-      <button class="color" data-color="#ef5350" style="background:#ef5350" aria-label="Rojo"></button>
-      <button class="color" data-color="#ffd166" style="background:#ffd166" aria-label="Amarillo"></button>
-      <button id="done">🧩 ¡Puzle!</button>
-    </div>
-  </div>
-</section>
-<script src="/audio.js"></script>
-<script>
-(function(){
-'use strict';
-function blockNativeGesture(e){e.preventDefault();}
-document.addEventListener('contextmenu',blockNativeGesture,true);
-document.addEventListener('selectstart',blockNativeGesture,true);
-document.addEventListener('dragstart',blockNativeGesture,true);
-var canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d'),puzzle=document.getElementById('puzzle'),message=document.getElementById('message'),bottom=document.getElementById('bottom'),homeScreen=document.getElementById('homeScreen'),paintScreen=document.getElementById('paintScreen');
-var shape='cat',color='#f4a261',drawing=false,scraping=false,mode='paint',solved=0,W=800,H=600;
-function path(c,s){
-  c.beginPath();
-  if(s==='cat'){
-    c.moveTo(225,205);c.lineTo(210,95);c.lineTo(330,160);c.quadraticCurveTo(400,140,470,160);c.lineTo(590,95);c.lineTo(575,205);c.bezierCurveTo(690,300,630,480,400,495);c.bezierCurveTo(170,480,110,300,225,205);c.closePath();
-  }else if(s==='fish'){
-    c.moveTo(205,300);c.bezierCurveTo(300,125,565,160,625,300);c.bezierCurveTo(565,440,300,475,205,300);c.lineTo(85,180);c.lineTo(85,420);c.closePath();
-  }else if(s==='flower'){
-    for(var i=0;i<8;i++){var a=i*Math.PI/4,x=400+140*Math.cos(a),y=275+140*Math.sin(a);c.moveTo(x+62,y);c.arc(x,y,62,0,Math.PI*2);}
-  }else if(s==='dog'){
-    c.moveTo(260,190);c.bezierCurveTo(185,95,130,140,168,285);c.bezierCurveTo(115,360,200,490,400,490);c.bezierCurveTo(600,490,685,360,632,285);c.bezierCurveTo(670,140,615,95,540,190);c.bezierCurveTo(455,145,345,145,260,190);c.closePath();
-  }else if(s==='robot'){
-    c.moveTo(340,120);c.lineTo(460,120);c.lineTo(460,165);c.lineTo(520,165);c.quadraticCurveTo(550,165,550,195);c.lineTo(550,335);c.quadraticCurveTo(550,365,520,365);c.lineTo(475,365);c.lineTo(475,455);c.lineTo(435,455);c.lineTo(435,390);c.lineTo(365,390);c.lineTo(365,455);c.lineTo(325,455);c.lineTo(325,365);c.lineTo(280,365);c.quadraticCurveTo(250,365,250,335);c.lineTo(250,195);c.quadraticCurveTo(250,165,280,165);c.lineTo(340,165);c.closePath();
-  }else if(s==='tree'){
-    c.moveTo(350,470);c.lineTo(350,390);c.lineTo(260,390);c.lineTo(315,315);c.lineTo(250,315);c.lineTo(325,220);c.lineTo(285,220);c.lineTo(400,100);c.lineTo(515,220);c.lineTo(475,220);c.lineTo(550,315);c.lineTo(485,315);c.lineTo(540,390);c.lineTo(450,390);c.lineTo(450,470);c.closePath();
-  }else if(s==='car'){
-    c.moveTo(120,390);c.lineTo(145,320);c.quadraticCurveTo(155,295,185,290);c.lineTo(260,270);c.lineTo(320,190);c.quadraticCurveTo(335,170,360,170);c.lineTo(510,170);c.quadraticCurveTo(535,170,550,195);c.lineTo(610,290);c.quadraticCurveTo(665,300,675,340);c.lineTo(680,390);c.lineTo(650,410);c.lineTo(150,410);c.closePath();
-  }else if(s==='sun'){
-    for(var j=0;j<32;j++){var a=-Math.PI/2+j*Math.PI/16,r=j%2===0?185:140,x=400+r*Math.cos(a),y=300+r*Math.sin(a);if(j===0)c.moveTo(x,y);else c.lineTo(x,y);}c.closePath();
-  }else if(s==='cloud'){
-    c.moveTo(205,420);c.bezierCurveTo(145,420,135,350,180,320);c.bezierCurveTo(175,265,250,235,310,275);c.bezierCurveTo(345,190,470,190,495,280);c.bezierCurveTo(560,250,625,290,610,350);c.bezierCurveTo(675,380,640,430,585,430);c.lineTo(205,430);c.closePath();
-  }else if(s==='mountain'){
-    c.moveTo(85,475);c.lineTo(275,205);c.lineTo(390,350);c.lineTo(520,125);c.lineTo(715,475);c.closePath();
-  }else if(s==='house'){
-    c.moveTo(220,470);c.lineTo(220,270);c.lineTo(175,270);c.lineTo(400,100);c.lineTo(625,270);c.lineTo(580,270);c.lineTo(580,470);c.closePath();
-  }else if(s==='bus'){
-    c.moveTo(180,170);c.lineTo(620,170);c.quadraticCurveTo(660,170,660,210);c.lineTo(660,410);c.quadraticCurveTo(660,450,620,450);c.lineTo(180,450);c.quadraticCurveTo(140,450,140,410);c.lineTo(140,210);c.quadraticCurveTo(140,170,180,170);c.closePath();
-  }
-}
-function outline(){
-  ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.save();path(ctx,shape);ctx.fillStyle='#fff9e7';ctx.fill();ctx.lineWidth=12;ctx.lineJoin='round';ctx.strokeStyle='#49576b';ctx.stroke();ctx.restore();details();
-}
-function details(){
-  ctx.save();ctx.fillStyle='#49576b';ctx.strokeStyle='#49576b';ctx.lineWidth=10;ctx.lineCap='round';
-  if(shape==='cat'){
-    ctx.beginPath();ctx.arc(330,300,12,0,Math.PI*2);ctx.arc(470,300,12,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(385,350);ctx.lineTo(415,350);ctx.lineTo(400,365);ctx.closePath();ctx.fill();
-  }else if(shape==='fish'){
-    ctx.beginPath();ctx.arc(510,280,13,0,Math.PI*2);ctx.fill();
-  }else if(shape==='flower'){
-    ctx.beginPath();ctx.moveTo(400,340);ctx.lineTo(400,520);ctx.stroke();ctx.beginPath();ctx.ellipse(365,430,42,18,-.5,0,Math.PI*2);ctx.ellipse(435,465,42,18,.5,0,Math.PI*2);ctx.fillStyle='#74c69d';ctx.fill();ctx.beginPath();ctx.arc(400,275,48,0,Math.PI*2);ctx.fillStyle='#ffdc68';ctx.fill();
-  }else if(shape==='dog'){
-    ctx.beginPath();ctx.arc(330,300,12,0,Math.PI*2);ctx.arc(470,300,12,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(400,350,27,19,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(400,369);ctx.quadraticCurveTo(400,395,378,395);ctx.moveTo(400,369);ctx.quadraticCurveTo(400,395,422,395);ctx.stroke();
-  }else if(shape==='robot'){
-    ctx.beginPath();ctx.moveTo(400,120);ctx.lineTo(400,82);ctx.stroke();ctx.beginPath();ctx.arc(400,68,13,0,Math.PI*2);ctx.fill();ctx.fillRect(325,220,35,35);ctx.fillRect(440,220,35,35);ctx.beginPath();ctx.moveTo(350,300);ctx.lineTo(450,300);ctx.stroke();
-  }else if(shape==='tree'){
-    ctx.beginPath();ctx.moveTo(400,150);ctx.lineTo(400,255);ctx.stroke();
-  }else if(shape==='car'){
-    ctx.beginPath();ctx.moveTo(285,270);ctx.lineTo(330,205);ctx.lineTo(500,205);ctx.lineTo(545,270);ctx.closePath();ctx.fillStyle='#d9efff';ctx.fill();ctx.stroke();ctx.fillStyle='#49576b';ctx.beginPath();ctx.arc(245,405,42,0,Math.PI*2);ctx.arc(555,405,42,0,Math.PI*2);ctx.fill();ctx.fillStyle='#dce4ed';ctx.beginPath();ctx.arc(245,405,17,0,Math.PI*2);ctx.arc(555,405,17,0,Math.PI*2);ctx.fill();
-  }else if(shape==='sun'){
-    ctx.fillStyle='#49576b';ctx.beginPath();ctx.arc(365,285,11,0,Math.PI*2);ctx.arc(435,285,11,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(400,300,55,.25,Math.PI-.25);ctx.stroke();
-  }else if(shape==='cloud'){
-    ctx.beginPath();ctx.arc(350,335,10,0,Math.PI*2);ctx.arc(455,335,10,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(402,350,35,.2,Math.PI-.2);ctx.stroke();
-  }else if(shape==='mountain'){
-    ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(232,266);ctx.lineTo(275,205);ctx.lineTo(318,260);ctx.lineTo(286,250);ctx.lineTo(270,271);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(470,211);ctx.lineTo(520,125);ctx.lineTo(579,232);ctx.lineTo(535,210);ctx.lineTo(510,235);ctx.closePath();ctx.fill();ctx.strokeStyle='#79ba80';ctx.lineWidth=18;ctx.beginPath();ctx.moveTo(95,470);ctx.lineTo(705,470);ctx.stroke();
-  }else if(shape==='house'){
-    ctx.beginPath();ctx.moveTo(330,470);ctx.lineTo(330,350);ctx.quadraticCurveTo(400,300,470,350);ctx.lineTo(470,470);ctx.closePath();ctx.fillStyle='#f2c078';ctx.fill();ctx.stroke();ctx.fillStyle='#d9efff';ctx.fillRect(255,310,70,70);ctx.strokeRect(255,310,70,70);ctx.fillRect(475,310,70,70);ctx.strokeRect(475,310,70,70);
-  }else if(shape==='bus'){
-    ctx.fillStyle='#d9efff';ctx.fillRect(180,205,100,115);ctx.fillRect(295,205,100,115);ctx.fillRect(410,205,100,115);ctx.fillRect(525,205,95,115);ctx.strokeRect(180,205,100,115);ctx.strokeRect(295,205,100,115);ctx.strokeRect(410,205,100,115);ctx.strokeRect(525,205,95,115);ctx.fillStyle='#49576b';ctx.fillRect(560,350,45,12);ctx.beginPath();ctx.arc(250,440,43,0,Math.PI*2);ctx.arc(550,440,43,0,Math.PI*2);ctx.fill();ctx.fillStyle='#dce4ed';ctx.beginPath();ctx.arc(250,440,18,0,Math.PI*2);ctx.arc(550,440,18,0,Math.PI*2);ctx.fill();
-  }
-  ctx.restore();
-}
-function point(e){var r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
-function insideShape(p){ctx.save();path(ctx,shape);var inside=ctx.isPointInPath(p.x,p.y);ctx.restore();return inside;}
-function dab(e){if(mode!=='paint')return;var p=point(e);ctx.save();path(ctx,shape);ctx.clip();ctx.globalAlpha=.10;ctx.globalCompositeOperation='source-over';ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,55,0,Math.PI*2);ctx.fill();ctx.restore();details();}
-function select(s){
-  if(scraping){window.pequejuegosSounds.stopScrape();scraping=false;}shape=s;mode='paint';document.getElementById('stage').classList.remove('puzzle-mode');puzzle.style.display='none';puzzle.innerHTML='';canvas.style.visibility='visible';bottom.style.display='flex';message.textContent='¡Pinta con el dedo!';homeScreen.classList.remove('active');paintScreen.classList.add('active');outline();
-}
-function goHome(){drawing=false;if(scraping){window.pequejuegosSounds.stopScrape();scraping=false;}mode='paint';paintScreen.classList.remove('active');homeScreen.classList.add('active');}
-canvas.addEventListener('pointerdown',function(e){
-  if(mode!=='paint')return;var p=point(e);if(!insideShape(p)){window.pequejuegosSounds.backgroundError();return;}
-  drawing=true;scraping=true;try{canvas.setPointerCapture(e.pointerId);}catch(_){}dab(e);window.pequejuegosSounds.startScrape();
-});
-canvas.addEventListener('pointermove',function(e){
-  if(!drawing)return;var p=point(e);if(insideShape(p)){dab(e);if(!scraping){scraping=true;window.pequejuegosSounds.startScrape();}}else if(scraping){scraping=false;window.pequejuegosSounds.stopScrape();}
-});
-function stopDrawing(){drawing=false;if(scraping){scraping=false;window.pequejuegosSounds.stopScrape();}}
-['pointerup','pointercancel','lostpointercapture'].forEach(function(x){canvas.addEventListener(x,stopDrawing);});
-document.addEventListener('visibilitychange',function(){if(document.hidden)stopDrawing();});
-window.addEventListener('pagehide',stopDrawing);
-paintScreen.addEventListener('click',function(e){if(mode!=='paint'||e.target.closest('button')||e.target.closest('canvas'))return;window.pequejuegosSounds.backgroundError();});
-document.querySelectorAll('.card[data-shape]').forEach(function(b){b.addEventListener('click',function(){select(b.dataset.shape);});});
-document.querySelectorAll('[data-color]').forEach(function(b){b.addEventListener('click',function(){color=b.dataset.color;document.querySelectorAll('[data-color]').forEach(function(v){v.classList.remove('selected');});b.classList.add('selected');});});
-document.getElementById('reset').addEventListener('click',function(){outline();});
-document.getElementById('homeBtn').addEventListener('click',goHome);
-function startPuzzle(){
-  if(mode==='puzzle')return;
-  mode='puzzle';drawing=false;if(scraping){window.pequejuegosSounds.stopScrape();scraping=false;}document.getElementById('stage').classList.add('puzzle-mode');canvas.style.visibility='hidden';bottom.style.display='none';puzzle.style.display='flex';puzzle.innerHTML='';message.textContent='¡Arrastra cada tarjeta a su hueco!';
-  var board=document.createElement('div');board.className='puzzle-board';
-  var tray=document.createElement('div');tray.className='puzzle-tray';
-  var crop={x:40,y:30,w:720,h:540},pieceW=360,pieceH=270,positions=[[0,0],[1,0],[0,1],[1,1]],order=[2,0,3,1],slots=[];
-  var preview=document.createElement('canvas');preview.width=800;preview.height=600;
-  preview.getContext('2d').drawImage(canvas,crop.x,crop.y,crop.w,crop.h,0,0,800,600);
-  board.style.setProperty('--puzzle-preview','url("'+preview.toDataURL('image/png')+'")');
-  for(var i=0;i<4;i++){
-    var slot=document.createElement('div');slot.className='target';slot.dataset.index=String(i);board.appendChild(slot);slots.push(slot);
-  }
-  order.forEach(function(index){
-    var piece=document.createElement('div');piece.className='puzzle-piece';piece.dataset.index=String(index);
-    var image=document.createElement('canvas');image.width=pieceW;image.height=pieceH;
-    var p=positions[index],sx=crop.x+p[0]*crop.w/2,sy=crop.y+p[1]*crop.h/2;
-    image.getContext('2d').drawImage(canvas,sx,sy,crop.w/2,crop.h/2,0,0,pieceW,pieceH);piece.appendChild(image);tray.appendChild(piece);
-    var sx0,sy0,drag=false;
-    piece.addEventListener('pointerdown',function(e){
-      if(piece.dataset.locked)return;drag=true;sx0=e.clientX;sy0=e.clientY;piece.classList.add('dragging');piece.setPointerCapture(e.pointerId);e.preventDefault();
-    });
-    piece.addEventListener('pointermove',function(e){
-      if(!drag)return;piece.style.transform='translate('+(e.clientX-sx0)+'px,'+(e.clientY-sy0)+'px)';
-    });
-    piece.addEventListener('pointerup',function(e){
-      if(!drag)return;drag=false;piece.classList.remove('dragging');piece.style.transform='';
-      var target=null;
-      for(var j=0;j<slots.length;j++){var r=slots[j].getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){target=slots[j];break;}}
-      if(target&&target.dataset.index===piece.dataset.index){
-        target.appendChild(piece);piece.dataset.locked='yes';piece.setAttribute('aria-label','Pieza colocada');solved++;
-        if(solved===4){message.textContent='¡Muy bien! 🎉';document.getElementById('celebrate').style.display='flex';setTimeout(function(){document.getElementById('celebrate').style.display='none';if(paintScreen.classList.contains('active')&&mode==='puzzle')select(shape);},1800);}
-      }
-    });
-    piece.addEventListener('pointercancel',function(){drag=false;piece.classList.remove('dragging');piece.style.transform='';});
-  });
-  solved=0;puzzle.appendChild(board);puzzle.appendChild(tray);
-}
-document.getElementById('done').addEventListener('click',startPuzzle);
-})();
-</script>
-<script>
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}
-</script>
-<script>
-(function(){
-var menu=document.getElementById('menuScreen'),draw=document.getElementById('homeScreen'),game=document.getElementById('shapesScreen'),target=document.getElementById('matchTarget'),options=document.getElementById('matchOptions'),msg=document.getElementById('matchMessage');
-var forms=['cuadrado','círculo','estrella','corazón','triángulo','rombo'];
-var activities={
-  forms:{title:'Formas'},
-  vowels:{title:'Vocales',symbols:['A','E','I','O','U'],prompt:'Busca la misma vocal',label:'Letra '},
-  alphabet:{title:'Abecedario',symbols:'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split(''),prompt:'Busca la misma letra',label:'Letra '},
-  numbers:{title:'Números',symbols:'0123456789'.split(''),prompt:'Busca el mismo número',label:'Número '}
-};
-var activity='forms';
-var palette=Array.from(document.querySelectorAll('[data-color]')).map(function(b){return {hex:b.dataset.color,name:b.getAttribute('aria-label')};});
-var streak=0,level=0,locked=false,timer=null,last='',sounds=window.pequejuegosSounds;
-function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),v=a[i];a[i]=a[j];a[j]=v;}return a;}
-function pick(a){return a[Math.floor(Math.random()*a.length)];}
-function svg(f,c){var paths=['<rect x="12" y="12" width="76" height="76" rx="4"/>','<circle cx="50" cy="50" r="40"/>','<path d="M50 4 64 34 96 39 73 62 79 94 50 79 21 94 27 62 4 39 36 34Z"/>','<path d="M50 91 C35 77 5 56 5 32 C5 9 35 4 50 26 C65 4 95 9 95 32 C95 56 65 77 50 91Z"/>','<path d="M50 7 96 90 4 90Z"/>','<path d="M50 4 94 50 50 96 6 50Z"/>'];return '<svg viewBox="0 0 100 100" aria-hidden="true" fill="'+palette[c].hex+'">'+paths[f]+'</svg>';}
-function show(screen){clearTimeout(timer);locked=true;[menu,draw,game].forEach(function(el){el.classList.toggle('active',el===screen);});window.scrollTo(0,0);}
-function showAnswer(correct,isRight){
-  if(locked)return;
-  if(isRight){locked=true;correct.classList.add('good');msg.textContent='¡Muy bien! ⭐';sounds.correct();streak++;if(streak>=5){level=Math.min(2,level+1);streak=0;}timer=setTimeout(round,1000);}
-  else{sounds.wrongAnswer();streak=0;msg.textContent='¡Prueba otra vez!';correct.classList.remove('retry');void correct.offsetWidth;correct.classList.add('retry');}
-}
-function roundForms(){
-  if(!game.classList.contains('active'))return;locked=false;msg.textContent='¿Cuál es igual?';
-  var f,c;do{f=pick(forms.map(function(_,i){return i;}));c=pick(palette.map(function(_,i){return i;}));}while(f+':'+c===last);last=f+':'+c;
-  var fs=shuffle(forms.map(function(_,i){return i;}).filter(function(i){return i!==f;})),cs=shuffle(palette.map(function(_,i){return i;}).filter(function(i){return i!==c;}));
-  var answers=[[f,c]];if(level===0){fs.slice(0,3).forEach(function(i){answers.push([i,c]);});}else if(level===1){cs.slice(0,3).forEach(function(i){answers.push([f,i]);});}else{answers.push([f,cs[0]],[fs[0],c],[fs[1],cs[1]]);}
-  target.innerHTML=svg(f,c);target.setAttribute('aria-label',forms[f]+' '+palette[c].name);target.setAttribute('role','img');options.innerHTML='';
-  shuffle(answers).forEach(function(a){var b=document.createElement('button');b.className='match-option';b.setAttribute('aria-label',forms[a[0]]+' '+palette[a[1]].name);b.innerHTML=svg(a[0],a[1]);b.addEventListener('click',function(){showAnswer(b,a[0]===f&&a[1]===c);});options.appendChild(b);});
-}
-function roundSymbols(){
-  if(!game.classList.contains('active'))return;
-  locked=false;
-  var config=activities[activity],symbols=config.symbols;
-  msg.textContent=config.prompt;
-  var symbol=pick(symbols),wrong=shuffle(symbols.filter(function(value){return value!==symbol;})).slice(0,3),answers=shuffle([symbol].concat(wrong));
-  target.innerHTML='<span class="match-letter">'+symbol+'</span>';
-  target.setAttribute('aria-label',config.label+symbol);target.setAttribute('role','img');options.innerHTML='';
-  answers.forEach(function(value){
-    var b=document.createElement('button');b.className='match-option';b.setAttribute('aria-label',config.label+value);
-    b.innerHTML='<span class="match-letter">'+value+'</span>';
-    b.addEventListener('click',function(){showAnswer(b,value===symbol);});options.appendChild(b);
-  });
-}
-function round(){if(activity==='forms')roundForms();else roundSymbols();}
-function startActivity(name){activity=name;level=0;streak=0;document.getElementById('matchTitle').textContent=activities[name].title;show(game);round();}
-document.getElementById('openDraw').onclick=function(){show(draw);};
-document.getElementById('drawBack').onclick=function(){show(menu);};
-document.getElementById('shapesBack').onclick=function(){show(menu);};
-game.addEventListener('click',function(e){if(!e.target.closest('.match-option')&&!e.target.closest('#shapesBack'))sounds.backgroundError();});
-document.getElementById('openShapes').onclick=function(){startActivity('forms');};
-document.getElementById('openVowels').onclick=function(){startActivity('vowels');};
-document.getElementById('openAlphabet').onclick=function(){startActivity('alphabet');};
-document.getElementById('openNumbers').onclick=function(){startActivity('numbers');};
-})();
-</script></body>
+  <div id="landscape" aria-hidden="true"></div>
+  <main>
+    <header id="bar">
+      <button id="back" class="round" type="button" aria-label="Inicio" hidden></button>
+      <h1 id="pageTitle" tabindex="-1">Pequejuegos</h1>
+      <button id="soundToggle" class="round" type="button" aria-label="Sonido" aria-pressed="true"></button>
+    </header>
+
+    <section id="menuScreen" class="screen active" aria-label="Juegos">
+      <div class="games">
+        <button class="game honey" id="openDraw" data-game="draw"><span>Dibujos</span></button>
+        <button class="game mint" id="openShapes" data-game="forms"><span>Formas</span></button>
+        <button class="game lilac" id="openVowels" data-game="vowels"><span>Vocales</span></button>
+        <button class="game sky" id="openAlphabet" data-game="alphabet"><span>Abecedario</span></button>
+        <button class="game rose" id="openNumbers" data-game="numbers"><span>Números</span></button>
+        <button class="game lime" id="openPuzzle" data-game="puzzle"><span>Puzles</span></button>
+      </div>
+    </section>
+
+    <section id="homeScreen" class="screen" aria-label="Elige un dibujo">
+      <div id="gallery"></div>
+    </section>
+
+    <section id="shapesScreen" class="screen" aria-label="Encuentra la pareja">
+      <div class="match">
+        <div id="matchTarget" role="img"></div>
+        <p id="matchMessage" class="message" aria-live="polite"></p>
+        <div id="matchOptions"></div>
+      </div>
+    </section>
+
+    <section id="paintScreen" class="screen" aria-label="Colorear y hacer puzles">
+      <div class="paint">
+        <div id="paper">
+          <canvas id="canvas" width="1200" height="900" aria-label="Pinta con el dedo"></canvas>
+        </div>
+        <div id="tools">
+          <div id="palette" role="group" aria-label="Colores"></div>
+          <div class="edit">
+            <button type="button" class="round" id="undo" aria-label="Deshacer" title="Deshacer" disabled></button>
+            <button type="button" class="round" id="reset" aria-label="Borrar todo" title="Borrar todo" disabled></button>
+            <button type="button" id="done">Puzle</button>
+          </div>
+        </div>
+      </div>
+      <div id="puzzle" hidden>
+        <p id="message" class="message" aria-live="polite"></p>
+        <div id="tables">
+          <div id="board" aria-label="Tablero del puzle"></div>
+          <div id="tray" aria-label="Piezas"></div>
+        </div>
+        <button type="button" id="celebrate" hidden>Otro puzle</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/art.js"></script>
+  <script src="/drawings.js"></script>
+  <script src="/audio.js?v=7"></script>
+  <script src="/app.js"></script>
+</body>
 </html>
