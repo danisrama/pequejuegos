@@ -1,9 +1,10 @@
 const PREFIX='pequejuegos-shell-';
-const CACHE_NAME=PREFIX+'v7';
+const CACHE_NAME=PREFIX+'v8';
 const APP_SHELL=[
   '/', '/style.css', '/app.js', '/art.js', '/drawings.js', '/audio.js?v=7',
-  '/fonts/nunito.woff2', '/manifest.webmanifest', '/icons/icon-192.png',
-  '/icons/icon-512.png', '/icons/apple-touch-icon.png'
+  '/fonts/nunito.woff2', '/manifest.webmanifest', '/favicon.ico', '/apple-touch-icon.png',
+  '/icons/sol-32.png', '/icons/sol-152.png', '/icons/sol-167.png',
+  '/icons/sol-192.png', '/icons/sol-512.png'
 ];
 
 self.addEventListener('install',event=>{

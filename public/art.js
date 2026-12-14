@@ -211,8 +211,17 @@
     const [,d,glint]=forms[i];
     return svg('0 0 100 104',move(0,4,path(d,c)+path(d,'#3b1a522e'))+path(d,c)+shine(glint,5));
   }
-  window.art = {landscape, icon, wordmark, tile, forms, form,
-    prize:()=>svg('-81 -81 162 162',sunshine()),
-    appIcon:()=>svg('-100 -100 200 200','<defs>'+defs+'</defs>'+rect(-100,-100,200,200,0,'#83deff')+
-      cloud(-85,95,.77)+cloud(94,80,.79,true)+sunshine()+blink(-65,-64,10)+blink(68,45,9))};
+  // The face stays legible at tab size and the rays fit the maskable safe area.
+  function appIcon() {
+    const sky='<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#329cfa"/><stop offset="1" stop-color="#92edff"/></linearGradient>';
+    let rays='';
+    for(let i=0;i<12;i++) rays+=move(0,0,pen('M0-57v-15','#ffbd27',15),i*30);
+    const sun=rays+dot(0,3,56,'#ffa22b')+dot(0,0,56,top('lemon'))+
+      shine('M-39-21Q-32-37-15-41',7)+smile(0,5,2.1);
+    return svg('-100 -100 200 200','<defs>'+defs+sky+'</defs>'+
+      rect(-100,-100,200,200,0,'url(#sky)')+cloud(-75,97,.75)+cloud(92,100,.87,true)+
+      move(0,0,sun,-10)+blink(-67,-62,13)+blink(68,-56,9));
+  }
+  window.art = {landscape, icon, wordmark, tile, forms, form, appIcon,
+    prize:()=>svg('-81 -81 162 162',sunshine())};
 })();
