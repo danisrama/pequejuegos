@@ -1,5 +1,5 @@
 const PREFIX='pequejuegos-shell-';
-const CACHE_NAME=PREFIX+'v8';
+const CACHE_NAME=PREFIX+'v9';
 const APP_SHELL=[
   '/', '/style.css', '/app.js', '/art.js', '/drawings.js', '/audio.js?v=7',
   '/fonts/nunito.woff2', '/manifest.webmanifest', '/favicon.ico', '/apple-touch-icon.png',

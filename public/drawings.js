@@ -300,7 +300,93 @@
         spot(0,0,11,gold);
       }));
     }
-    const subjects={cat,fish,flower,dog,robot,tree,car,sun,cloud,mountain,house,bus};
+    function truck(kind) {
+      const fire=kind==='fire', dump=kind==='dump';
+      const cab=fire?red:dump?blue:green;
+      area(box(89,354,617,104,34),teal,14);
+      if (dump) {
+        area('M94 181Q69 177 80 202L159 361Q166 378 190 378H431Q454 378 461 356L502 176L524 149Q538 124 512 124H461L421 181Z',gold,14);
+        area(box(60,162,388,45,20),orange);
+        line('M169 243l40 92M278 243v92M400 243l-21 92',19,orange);
+        gleam('M89 182h121');
+      } else if (fire) {
+        area(box(83,189,394,206,29),red,14);
+        area(box(118,228,166,135,18),milk,10);
+        line('M144 268h113M144 303h113M174 337h54',9);
+        area(ellipse(375,292,67),blue);
+        area(ellipse(375,292,30),gold,9);
+        at(94,147,1,()=>{
+          for(let x=28;x<540;x+=63) area(box(x,-26,21,56,9),milk,7);
+          [-44,21].forEach(y=>area(box(-12,y,552,27,13),gold,9));
+        },-.11);
+      } else {
+        area('M184 126L90 169L51 331Q43 372 88 372H211Z',green,14);
+        area(box(137,102,347,287,47),leaf,14);
+        area(box(126,104,364,55,26),green);
+        gleam('M160 126h101');
+        at(309,272,1,()=>{
+          for(let i=0;i<3;i++) at(0,0,1,()=>area('M-88 30L-42-50L-56-58L-3-80L4-24L-10-32L-55 48Z',white,7),i*tau/3);
+        });
+      }
+      area(box(537,130,67,65,28),fire?blue:orange,10);
+      gleam('M556 160l5-8',8);
+      area('M465 219Q465 175 510 175H592Q643 175 662 219L701 314Q732 330 732 368V422Q732 458 696 458H465Z',cab,14);
+      area('M501 310V230Q501 210 521 210H590Q617 210 629 237L659 310Z',glass,10);
+      passenger(567,264,.83,fire?'cat':dump?'bear':'bunny');
+      line('M501 310h158');
+      area(box(494,337,51,21,10),milk,8);
+      area(box(679,345,54,49,19),gold,10);
+      area(box(666,410,80,40,18),milk,10);
+      wheel(183,448,73); wheel(340,448,73); wheel(589,448,79);
+    }
+    function boat() {
+      area(box(287,68,101,142,24),red);
+      area(box(273,61,129,44,19),orange);
+      area(box(187,167,409,206,38),milk,14);
+      area(box(159,144,465,52,25),teal);
+      [218,342,466].forEach((x,i)=>{
+        area(box(x,221,99,97,23),glass,10);
+        passenger(x+49,276,.75,['cat','bear','bunny'][i]);
+        line('M'+(x+20)+' 318h59');
+      });
+      area('M84 348Q66 348 74 370Q126 520 254 520H493Q633 520 735 320Q746 293 714 300Q490 348 84 348Z',blue,15);
+      area('M116 443Q389 471 667 424Q588 527 493 527H254Q173 527 116 443Z',red);
+      [237,386,535].forEach((x,i)=>area(ellipse(x,398-i*i*3,31),gold,10));
+      gleam('M112 375l17 30');
+    }
+    function plane() {
+      area('M299 254L208 99Q193 72 227 72H299Q324 72 344 92L497 242Z',blue,14);
+      area('M109 303L57 163Q48 134 78 134H134Q157 134 173 156L254 266Z',red,14);
+      star(127,203,.58,gold);
+      area('M69 290Q50 258 92 258L394 222Q559 169 636 248Q745 274 745 345Q745 421 559 421H360Q148 410 69 290Z',milk,15);
+      area('M501 228Q582 191 640 249L689 270Q634 313 514 304Q491 300 501 228Z',glass,11);
+      gleam('M535 265l17-26M569 268l15-22');
+      [218,312,406].forEach((x,i)=>area(ellipse(x,310-i*9,34,39),blue,10));
+      face(618,351,.57);
+      area('M343 357H512Q540 357 518 382L326 525Q306 540 283 540H206Q178 540 194 514Z',red,14);
+      gleam('M263 474l84-91');
+    }
+    function helicopter() {
+      line('M406 418l-32 81M575 421l32 78',28);
+      area(box(300,484,394,40,20),teal,11);
+      area(box(443,91,48,105,19),orange);
+      area(box(210,73,514,37,18),blue,11);
+      area(ellipse(467,92,35,30),gold,10);
+      area('M355 274L161 227L130 159Q122 142 101 145L75 150Q60 154 66 178L100 313Q105 331 127 333L360 374Z',orange,14);
+      area('M270 304Q270 153 446 153Q677 153 728 341Q755 453 604 453H438Q270 453 270 304Z',gold,15);
+      area('M508 186Q660 204 695 334H548Q508 334 508 294Z',glass,11);
+      gleam('M551 270l26-42M577 286l22-36');
+      area(box(340,213,129,122,31),glass,10);
+      passenger(405,280,1,'bear');
+      line('M367 335h74');
+      face(580,383,.62);
+      star(405,392,.61,red);
+      at(125,262,1,()=>{
+        for(let i=0;i<3;i++) at(0,0,1,()=>area(box(-21,-97,42,99,21),red,10),i*tau/3+.55);
+        area(ellipse(0,0,30),milk,10);
+      });
+    }
+    const subjects={garbage:()=>truck('garbage'),fire:()=>truck('fire'),dump:()=>truck('dump'),boat,plane,helicopter,cat,fish,flower,dog,robot,tree,car,sun,cloud,mountain,house,bus};
     subjects[subject]();
     c.restore();
   }
@@ -310,7 +396,9 @@
     catalog:[
       ['car','Coche','honey'], ['bus','Autobús','sky'], ['cat','Gato','rose'], ['dog','Perro','mint'],
       ['fish','Pez','sky'], ['flower','Flor','lilac'], ['robot','Robot','honey'], ['tree','Árbol','lime'],
-      ['sun','Sol','mint'], ['cloud','Nube','rose'], ['mountain','Montaña','lime'], ['house','Casa','lilac']
+      ['sun','Sol','mint'], ['cloud','Nube','rose'], ['mountain','Montaña','lime'], ['house','Casa','lilac'],
+      ['garbage','Basura','mint'], ['fire','Bomberos','honey'], ['dump','Volquete','sky'],
+      ['boat','Barco','rose'], ['plane','Avión','lime'], ['helicopter','Helicóptero','lilac']
     ]
   };
 })();
