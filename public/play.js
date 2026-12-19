@@ -37,6 +37,7 @@
     return mane+mirror(ear)+face+marks+eyes+muzzle+mouth+trunk;
   }
   function animal(i){
+    if(i>=10)return window.feedingAnimals.items[i-10][2]();
     if(i>=4)return wild(i);
     const ear=ears[i];
     return ear+'<g transform="translate(200 0) scale(-1 1)">'+ear+'</g>'+
@@ -59,13 +60,56 @@
     '<path fill="#46cccf" d="M53 84L15 51V134L53 100Q121 171 186 91Q126 12 53 84Z"/><path d="M132 55Q103 94 134 127" fill="#9ceffc"/><circle cx="151" cy="87" r="7" fill="#393555"/><path d="M100 90L72 78L75 103Z" fill="#fed85b"/>',
     '<path d="M99 62Q105 28 83 14" stroke="#895130" stroke-width="11"/><path fill="#73d85d" d="M102 47Q108 7 162 16Q149 53 102 47Z"/><path fill="#ff626b" d="M100 60C5 6 10 175 80 162Q100 154 120 162C190 175 195 6 100 60Z"/><path d="M51 96Q52 75 71 75" stroke="white" fill="none" stroke-width="12"/>'
   ];
+  window.feedingAnimals.items.forEach(([name,meal])=>{
+    pets.push(name);
+    if(!foods.includes(meal)){
+      foods.push(meal);
+      food.push(window.feedingAnimals.foods[meal]);
+    }
+    meals.push(foods.indexOf(meal));
+  });
   function icon(game){
     if(game==='feed') return svg(animal(0)+'<g transform="translate(114 90) scale(.5)">'+food[0]+'</g>','toy');
     return svg('<g transform="rotate(-12 100 90)">'+colors.slice(0,5).map((color,i)=>
       '<rect x="'+(16+i*34)+'" y="'+(23+i*8)+'" width="32" height="'+(140-i*16)+'" rx="12" fill="'+color+'"/>').join('')+
       '<path d="M38 151L133 65" stroke-width="12"/><circle cx="133" cy="65" r="18" fill="#ff7088"/></g>','toy');
   }
-  let pet=0, timer, drag, busy=false;
+  let pet=0, timer, drag, busy=false, picker, showPets;
+  function showPicker(){
+    clearTimeout(timer);
+    cancelDrag();
+    busy=false;
+    if(!picker){
+      picker=document.createElement('div');
+      picker.className='pager animalPicker';
+      const grid=document.createElement('div');
+      grid.id='animalCards';
+      grid.setAttribute('role','group');
+      grid.setAttribute('aria-label','Elige un animal');
+      picker.appendChild(grid);
+      pets.forEach((name,i)=>{
+        const card=document.createElement('button');
+        card.type='button';
+        card.className='picture honey';
+        card.setAttribute('aria-label',name);
+        card.innerHTML=svg(animal(i))+'<span>'+name+'</span>';
+        card.onclick=()=>{
+          pet=i;
+          round();
+          sound.pickup();
+          sound.animal(pet);
+        };
+        grid.appendChild(card);
+      });
+      // The pager needs a parent for its arrows and retains its current page.
+      showPets=window.cardPager(grid,6);
+    }
+    feed.innerHTML='<div class="feedNav"><button type="button" class="feedChoose">Volver a alimentar</button></div>';
+    feed.firstElementChild.firstElementChild.onclick=round;
+    feed.appendChild(picker);
+    showPets('feed');
+    Array.from(picker.querySelector('#animalCards').children).forEach((b,i)=>b.setAttribute('aria-current',String(i===pet)));
+  }
   function cancelDrag(){
     if(drag) drag.button.style.transform='';
     drag=null;
@@ -79,9 +123,12 @@
       const j=Math.floor(Math.random()*(i+1));
       [choices[i],choices[j]]=[choices[j],choices[i]];
     }
-    feed.innerHTML='<div class="diner" role="img" aria-label="'+pets[pet]+'">'+svg(animal(pet))+
-      '<div class="wish">'+svg(food[meal])+'</div></div><div class="tray"></div>';
-    const diner=feed.firstElementChild;
+    feed.innerHTML='<div class="feedNav"><button type="button" class="feedChoose">'+window.art.icon('next')+' Elegir animal</button><button type="button" class="petVoice" aria-label="Escuchar '+pets[pet]+'">'+window.art.icon('sound')+'<span>'+pets[pet]+'</span></button></div>'+
+      '<div class="diner" role="img" aria-label="'+pets[pet]+'">'+svg(animal(pet))+
+      '<div class="wish" role="img" aria-label="Quiere '+foods[meal]+'">'+svg(food[meal])+'</div></div><div class="tray"></div>';
+    const diner=feed.querySelector('.diner');
+    feed.querySelector('.feedChoose').onclick=()=>{sound.tap();showPicker();};
+    feed.querySelector('.petVoice').onclick=()=>sound.animal(pet);
     choices.forEach(i=>{
       const b=document.createElement('button');
       b.setAttribute('aria-label',foods[i]); b.innerHTML=svg(food[i]);
@@ -90,13 +137,16 @@
         if(busy)return;
         if(i!==meal){
           sound.tap();
-          diner.lastElementChild.animate([{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],450);
+          const wish=diner.lastElementChild;
+          wish.classList.remove('remind');
+          void wish.offsetWidth;
+          wish.classList.add('remind');
           return;
         }
         busy=true; b.style.visibility='hidden'; diner.classList.add('eating'); sound.chew();
         timer=setTimeout(()=>{
-          sound.correct();pet=(pet+1)%pets.length;
-          timer=setTimeout(round,550);
+          sound.correct();sound.animal(pet);
+          timer=setTimeout(()=>{pet=(pet+1)%pets.length;round();},650);
         },500);
       }
       b.onpointerdown=e=>{
@@ -185,3 +235,4 @@
     stop(){clearTimeout(timer);reset();}
   };
 })();
+

@@ -437,3 +437,32 @@ body:not([data-page=menu]) .meadow { height: 14%; }
   .pageCount {font-size:14px;padding:2px 12px}
   #gallery,#vehicles {gap:7px}
 }
+
+
+/* Feeding room: the catalogue shares the same large, six-card pager as Lavadero. */
+#feedScreen .feedNav {display:flex;align-items:center;justify-content:center;gap:2vmin;flex:none;width:100%}
+.feedNav button {background:white;border:3px solid white;box-shadow:var(--shadow);border-radius:24px;
+  min-height:40px;padding:4px 13px;font-size:clamp(14px,2.7vmin,22px);gap:7px;white-space:nowrap}
+.feedNav .feedChoose {background:#ffe168}
+.feedNav .symbol {width:23px;height:23px;flex:none}
+#feedScreen .diner {width:min(66vw,calc(var(--play-h)*.63));height:min(53vw,calc(var(--play-h)*.51));flex:none}
+#feedScreen .tray {flex:none}
+#feedScreen .tray button {width:min(27vw,calc(var(--play-h)*.25));height:min(24vw,calc(var(--play-h)*.23))}
+#feedScreen .animalPicker {height:calc(var(--play-h) - 65px);min-height:0;margin:0}
+#animalCards {grid-area:cards;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr));height:100%;width:100%;gap:clamp(7px,2vmin,18px)}
+#animalCards .picture {padding:2% 2% 4%;font-size:clamp(14px,2.5vmin,23px)}
+#animalCards .picture svg {width:100%;height:0;min-height:0;flex:1;pointer-events:none}
+#animalCards [aria-current=true] {border-color:#ffbf35}
+.wish.remind {animation:remind .45s ease}
+@keyframes remind {50%{transform:scale(1.15)}}
+@media (orientation:portrait){
+  #animalCards {grid-template:repeat(3,minmax(0,1fr))/repeat(2,minmax(0,1fr))}
+}
+@media (max-height:490px) and (orientation:landscape){
+  #feedScreen .feedNav button {min-height:34px;padding:2px 9px}
+  #feedScreen .animalPicker {height:calc(var(--play-h) - 46px)}
+  #animalCards .picture {flex-direction:column;font-size:clamp(12px,3.8vh,19px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .wish.remind,.eating .bite,.eating:after {animation:none}
+}

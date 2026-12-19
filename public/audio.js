@@ -133,6 +133,35 @@
       source(buffer,drums ? .34:.17,1);
     });
   }
+  // Short, playful synthesized calls, using different pitches, contours and pulses.
+  // Some quiet animals use a soft signature rather than a literal field recording.
+  const calls=[
+    [730,.13,2,1.3,.03],[480,.18,4,1.5,.18],[112,.7,1,.65,.1],[177,.24,2,.75,.32],
+    [180,.38,1,.88,.13],[85,.66,1,.62,.65],[470,.48,1,.62,.07],[105,.55,2,.57,.45],
+    [125,.48,1,.64,.42],[240,.65,1,1.8,.22],
+    [1450,.11,3,1.24,.04],[570,.12,4,.72,.15],[430,.7,1,.52,.24],[245,.83,1,1.35,.04],
+    [1050,.1,4,.79,.09],[205,.33,2,.8,.25],[390,.25,3,1.1,.28],[290,.18,2,.72,.25],
+    [190,.3,1,.76,.14],[105,.18,3,.68,.22]
+  ];
+  function animal(index){
+    const call=calls[index];
+    if(!call)return;
+    const [hz,length,count,glide,noise]=call;
+    play(()=>{
+      const buf=sample('animal'+index,length,data=>{
+        let phase=0,filtered=0;
+        for(let i=0;i<data.length;i++){
+          const t=i/rate, u=t/length;
+          const bend=index===13 ? Math.sin(Math.PI*u) : u;
+          phase+=2*Math.PI*hz*(1+(glide-1)*bend)* (1+.045*Math.sin(t*35))/rate;
+          filtered=.72*filtered+.28*(Math.random()*2-1);
+          const tone=Math.sin(phase)+.22*Math.sin(2*phase)+.09*Math.sin(3*phase);
+          data[i]=(tone*(1-noise)+filtered*noise)*Math.sin(Math.PI*u)*(.83+.17*Math.sin(t*44));
+        }
+      });
+      for(let i=0;i<count;i++)source(buf,.12,1+(i%2)*.08,i*(length+.035));
+    });
+  }
   function chew(){
     play(()=>{
       const crunch=sample('crunch',.14,data=>{
@@ -274,7 +303,8 @@
   window.addEventListener('pageshow',recover);
   window.addEventListener('focus',recover);
   window.pequejuegosSounds={
-    instrument,chew,wash,tap,pickup,snap,correct,finish,wrongAnswer:()=>miss(true),backgroundError:()=>miss(false),
+    instrument,animal,chew,wash,tap,pickup,snap,correct,finish,wrongAnswer:()=>miss(true),backgroundError:()=>miss(false),
     startScrape,moveScrape,stopScrape,setEnabled,isEnabled:()=>enabled
   };
 })(window,document,navigator);
+
