@@ -2,7 +2,7 @@
   'use strict';
   const root=document.getElementById('washScreen'), view=root.querySelector('canvas');
   const c=view.getContext('2d'), sound=window.pequejuegosSounds;
-  const modes=root.querySelectorAll('.washModes button');
+  const modes=root.querySelectorAll('.washModes button:not(#chooseVehicle)');
   const vehicles=['tractor','excavator','crane','fire','garbage','dump','bus','car'];
   const names=['Mojar','Enjabonar','Cepillar','Aclarar','Secar'];
   const icons=[
@@ -152,7 +152,7 @@
     else {state='ready'; sound.correct();phase();}
   }
   function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h);}
-  function garage(){
+  function drawGarage(){
     box(0,0,960,620,'#75bcd6');
     for(let i=0;i<12;i++)for(let j=0;j<7;j++)box(i*80,j*72,77,69,j===4?'#52c9bf':'#bdeef4');
     box(0,473,960,147,'#75adca');box(0,490,960,10,'#a8def1');
@@ -203,7 +203,7 @@
       point={x:800*elapsed/2300,y:280};stroke(point);
       if(elapsed>=2300)complete();
     }else if(state==='ready'&&covered>=cells.length*.7)complete();
-    garage();
+    drawGarage();
     if((state==="enter" || state==="exit") && now>nextSound){sound.wash(6);nextSound=now+205;}
     c.save();
     c.translate(80+(state==='enter'?-900*(1-elapsed/850)**2:state==='exit'?920*(elapsed/900)**2:0),15);
@@ -226,8 +226,57 @@
     }
     c.restore();frame=requestAnimationFrame(draw);
   }
+  const choose=root.querySelector('#chooseVehicle'), garage=root.querySelector('#garage');
+  function setPicker(open){
+    garage.hidden=!open;
+    view.hidden=open;
+    root.querySelector('.washTools').hidden=open;
+    modes.forEach(b=>b.hidden=open);
+    choose.textContent=open?'↩ Volver':'🚙 Elegir';
+    choose.setAttribute('aria-expanded',String(open));
+  }
+  function resume(){
+    setPicker(false);
+    last=performance.now();
+    frame=requestAnimationFrame(draw);
+  }
+  function buildGarage(){
+    vehicles.forEach((id,i)=>{
+      const [,label,theme]=drawings.catalog.find(item=>item[0]===id);
+      const card=document.createElement('button');
+      card.className='picture '+theme;
+      card.setAttribute('aria-label',label);
+      const preview=document.createElement('canvas');
+      preview.width=320;preview.height=240;
+      drawings.render(preview,id,'color');
+      const caption=document.createElement('span');
+      caption.textContent=label;
+      card.append(preview,caption);
+      card.onclick=()=>{
+        if(garage.hidden)return;
+        index=i;
+        prepare();
+        nextSound=0;
+        sound.pickup();
+        resume();
+      };
+      garage.appendChild(card);
+    });
+  }
+  choose.onclick=()=>{
+    sound.tap();
+    if(!garage.hidden){resume();return;}
+    if(!garage.childElementCount)buildGarage();
+    cancelAnimationFrame(frame);
+    release();
+    Array.from(garage.children).forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
+    setPicker(true);
+  };
+  root.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!garage.hidden)resume();
+  });
   window.wash={
     start(){prepare();last=performance.now();nextSound=0;frame=requestAnimationFrame(draw);},
-    stop(){cancelAnimationFrame(frame);release();}
+    stop(){cancelAnimationFrame(frame);release();setPicker(false);}
   };
 })();

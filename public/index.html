@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/sol-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/sol-192.png">
   <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=13">
+  <link rel="stylesheet" href="/style.css?v=14">
   <title>Pequejuegos</title>
 </head>
 <body>
@@ -43,9 +43,12 @@
     <section id="feedScreen" class="screen" aria-label="Alimentar"></section>
     <section id="musicScreen" class="screen" aria-label="Música"></section>
     <section id="washScreen" class="screen" aria-label="Lavadero">
-      <div class="washModes"><button>✋ A mano</button><button>⚙ Automático</button></div>
+      <div class="washModes"><button>✋ A mano</button><button>⚙ Automático</button>
+        <button id="chooseVehicle" aria-controls="garage" aria-expanded="false">🚙 Elegir</button>
+      </div>
       <canvas width="960" height="620" aria-label="Lava el vehículo"></canvas>
       <div class="washTools"></div>
+      <div id="garage" role="group" aria-label="Elige un vehículo" hidden></div>
     </section>
     <section id="homeScreen" class="screen" aria-label="Elige un dibujo">
       <div id="gallery"></div>
@@ -87,7 +90,7 @@
   <script src="/art.js"></script>
   <script src="/drawings.js?v=13"></script>
   <script src="/audio.js?v=12"></script>
-  <script src="/wash.js?v=13"></script>
+  <script src="/wash.js?v=14"></script>
   <script src="/play.js"></script>
   <script src="/app.js?v=12"></script>
 </body>
