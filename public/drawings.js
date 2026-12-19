@@ -564,7 +564,67 @@
       area(box(171,458,338,25,11),gold,8);
       [183,340,497].forEach(x=>area(ellipse(x,470,10),milk,6));
     }
-    const subjects={locomotive,police,ambulance,roller,patrol,tractor,excavator,crane:()=>truck("crane"),garbage:()=>truck('garbage'),fire:()=>truck('fire'),dump:()=>truck('dump'),boat,plane,helicopter,cat,fish,flower,dog,robot,tree,car,sun,cloud,mountain,house,bus};
+    function trex() {
+      area(box(424,360,104,161,39),orange);
+      area('M463 176C351 162 334 372 68 249Q54 414 319 442C482 474 561 359 542 209Z',red);
+      area(ellipse(461,332,63,89,.45),cream);
+      area('M301 355C310 247 481 315 394 443Q482 453 454 524H325Q289 511 310 424',red);
+      line('M386 519q0-24 13-27M421 519q0-22 10-24',8);
+      area('M448 289Q493 273 510 315Q499 347 469 328L446 352Q403 345 448 289Z',red);
+      area('M392 184C367 8 641 31 678 115Q740 236 659 265Q415 318 392 184Z',red);
+      area('M522 201L550 240L575 209L607 243L628 207L660 231L678 195Z',white,7);
+      line('M502 185Q527 228 695 192',10);
+      eye(481,140,24); spot(647,152,10,ink); spot(461,189,16,pink);
+      gleam('M434 114Q455 86 509 86');
+      [[240,340],[283,320],[327,291]].forEach(([x,y])=>spot(x,y,15,gold));
+    }
+    function bronto() {
+      [307,480].forEach(x=>area(box(x,361,85,145,35),blue));
+      area('M53 248Q131 307 234 251Q337 184 445 257C549 316 449 72 593 75L620 168C588 277 668 466 389 456Q94 446 53 248Z',teal);
+      [243,425].forEach(x=>{
+        area(box(x,372,97,163,38),teal);
+        line('M'+(x+45)+' 529v-21m28 17v-17',8);
+      });
+      area(ellipse(614,131,105,82),teal);
+      eye(577,121,20); spot(682,125,8,ink); spot(561,159,14,pink);
+      line('M620 155Q643 185 677 158');
+      gleam('M551 94Q574 72 609 73');
+      [[228,310,19],[302,283,29],[375,302,22],[428,331,13]].forEach(([x,y,r])=>area(ellipse(x,y,r),gold,7));
+    }
+    function ptero() {
+      [-1,1].forEach(side=>{
+        c.save(); c.translate(400,0); c.scale(side,1);
+        area('M16 285Q152 105 352 132Q258 208 242 365Q129 321 59 435Z',violet);
+        line('M67 310Q147 208 310 155M75 328L218 223L166 353',9);
+        area(ellipse(54,473,28,47,-.5),orange);
+        c.restore();
+      });
+      area(ellipse(400,355,98,133),violet);
+      area(ellipse(400,384,63,80),milk);
+      area('M330 212L235 64Q231 44 259 54L418 109Z',pink);
+      area(ellipse(397,194,108,102),violet);
+      area('M348 202Q389 176 451 201L407 325Q398 339 390 321Z',gold);
+      line('M366 239Q400 227 436 239',8);
+      eye(345,165,18); eye(454,165,18);
+      spot(318,213,13,pink); spot(479,213,13,pink);
+    }
+    function croc() {
+      [278,507].forEach(x=>area(box(x,347,85,113,36),green));
+      for(let x=149;x<449;x+=71)
+        area('M'+x+' 302l28-90q9-17 20 0l44 89Z',green,10);
+      area('M52 158Q127 297 224 269Q408 218 526 270L583 396C446 465 66 460 52 158Z',leaf);
+      [222,428].forEach(x=>at(x,365,1,()=>{
+        area('M0 0C-50 150 56 152 119 130Q140 76 74 75L83 11',leaf);
+        line('M65 136v-18m27 15v-16',8);
+      }));
+      area('M439 293C394 154 469 68 535 146Q611 91 610 234L689 215C791 211 760 408 613 390Q436 393 439 293Z',leaf);
+      area('M516 309L542 350L567 319L598 359L625 320L654 352L683 312Z',white,8);
+      line('M495 291Q547 344 723 303');
+      eye(487,189,22); eye(562,187,22);
+      spot(488,248,17,pink); spot(692,259,10,ink);
+      [191,267,343].forEach(x=>area(ellipse(x,310,24,17),green,7));
+    }
+    const subjects={trex,bronto,ptero,croc,locomotive,police,ambulance,roller,patrol,tractor,excavator,crane:()=>truck("crane"),garbage:()=>truck('garbage'),fire:()=>truck('fire'),dump:()=>truck('dump'),boat,plane,helicopter,cat,fish,flower,dog,robot,tree,car,sun,cloud,mountain,house,bus};
     subjects[subject]();
     c.restore();
   }
@@ -580,7 +640,9 @@
       ['tractor','Tractor','mint'], ['excavator','Excavadora','sky'], ['crane','Camión grúa','honey'],
       ['police','Policía','sky'], ['ambulance','Ambulancia','rose'],
       ['roller','Apisonadora','honey'], ['patrol','Guardia Civil','mint'],
-      ['locomotive','Locomotora de vapor','honey']
+      ['locomotive','Locomotora de vapor','honey'],
+      ['trex','Tiranosaurio','lime'], ['bronto','Brontosaurio','sky'],
+      ['ptero','Pterodáctilo','rose'], ['croc','Cocodrilo','honey']
     ]
   };
 })();
