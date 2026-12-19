@@ -300,11 +300,63 @@
         spot(0,0,11,gold);
       }));
     }
+    function tractor(){
+      area(box(539,156,39,170,15),'#686886');
+      area(box(524,143,69,34,14),milk,10);
+      area('M153 355V144Q153 108 189 108H350Q385 108 394 144L435 318Z',green,14);
+      area('M192 297V153H355L391 297Z',glass,10);
+      passenger(295,218,1.12,'bear');
+      area(box(119,80,303,59,28),leaf,14);
+      gleam('M153 101h94');
+      area('M175 284H620Q691 284 691 355V446H175Z',leaf,14);
+      area(box(616,309,82,111,24),green);
+      area(box(634,320,58,42,15),milk,9);
+      line('M465 320v49M502 320v49M539 320v49',15,green);
+      area(box(305,414,430,45,17),teal);
+      area('M57 361Q105 228 242 248Q349 256 390 381L341 397Q255 208 95 388Z',gold);
+      wheel(220,410,131);wheel(605,459,82);
+      for(let i=0;i<12;i++) at(220,410,1,()=>line('M-14-115L13-101',10,ink),i*tau/12);
+    }
+    function excavator(){
+      area(box(61,395,478,130,65),'#575977',14);
+      area(box(91,421,418,78,39),milk,10);
+      for(let x=143;x<500;x+=101) area(ellipse(x,460,26),orange,9);
+      area('M354 314L493 81Q514 49 546 73L556 122L532 161L438 360Z',gold,14);
+      area('M513 114L649 343L704 324L562 85Q527 47 513 114Z',orange,13);
+      area(ellipse(536,103,23),milk,9);
+      area('M647 305L728 322Q771 472 652 488L551 447L575 417L614 425L601 391L639 398Z',gold,14);
+      area(ellipse(682,344,20),orange,9);
+      line('M718 377Q714 433 661 449',11,orange);
+      area('M157 344V175Q157 135 199 135H300Q331 135 346 172L385 313Z',orange,14);
+      area('M192 295V170H301L345 295Z',glass,10);
+      passenger(260,244,.96,'bunny');
+      area(box(134,113,216,44,21),gold);
+      area(box(48,283,408,119,38),gold,14);
+      area(box(75,309,135,66,21),orange,9);
+      line('M107 329v25M143 329v25M179 329v25',10);
+      area(ellipse(389,339,39),orange,10);
+      area(ellipse(389,339,16),milk,8);
+      gleam('M238 309h68');
+    }
     function truck(kind) {
       const fire=kind==='fire', dump=kind==='dump';
-      const cab=fire?red:dump?blue:green;
+      const cab=fire?red:dump||kind==="crane"?blue:green;
       area(box(89,354,617,104,34),teal,14);
-      if (dump) {
+      if(kind==='crane'){
+        area(box(69,322,389,97,22),orange,14);
+        area(box(300,242,127,107,25),gold);
+        area('M365 265L155 85L112 129L304 328Z',milk,12);
+        area('M418 261L245 122L171 193L321 342Z',gold,14);
+        gleam('M249 157l85 68');
+        area(ellipse(355,293,38),orange);
+        area(ellipse(355,293,14),milk,8);
+        area(box(113,81,22,121,10),'#686886',8);
+        area('M108 213H139V242C145 303 43 306 48 244Q52 222 76 241Q86 271 108 244Z',orange,10);
+        area(ellipse(124,209,27),gold,10);
+        area(ellipse(124,108,38),orange,12);
+        area(ellipse(124,108,15),milk,8);
+        for(let x=120;x<410;x+=58) line('M'+x+' 343l-20 27',14);
+      } else if (dump) {
         area('M94 181Q69 177 80 202L159 361Q166 378 190 378H431Q454 378 461 356L502 176L524 149Q538 124 512 124H461L421 181Z',gold,14);
         area(box(60,162,388,45,20),orange);
         line('M169 243l40 92M278 243v92M400 243l-21 92',19,orange);
@@ -386,7 +438,7 @@
         area(ellipse(0,0,30),milk,10);
       });
     }
-    const subjects={garbage:()=>truck('garbage'),fire:()=>truck('fire'),dump:()=>truck('dump'),boat,plane,helicopter,cat,fish,flower,dog,robot,tree,car,sun,cloud,mountain,house,bus};
+    const subjects={tractor,excavator,crane:()=>truck("crane"),garbage:()=>truck('garbage'),fire:()=>truck('fire'),dump:()=>truck('dump'),boat,plane,helicopter,cat,fish,flower,dog,robot,tree,car,sun,cloud,mountain,house,bus};
     subjects[subject]();
     c.restore();
   }
@@ -398,7 +450,8 @@
       ['fish','Pez','sky'], ['flower','Flor','lilac'], ['robot','Robot','honey'], ['tree','Árbol','lime'],
       ['sun','Sol','mint'], ['cloud','Nube','rose'], ['mountain','Montaña','lime'], ['house','Casa','lilac'],
       ['garbage','Basura','mint'], ['fire','Bomberos','honey'], ['dump','Volquete','sky'],
-      ['boat','Barco','rose'], ['plane','Avión','lime'], ['helicopter','Helicóptero','lilac']
+      ['boat','Barco','rose'], ['plane','Avión','lime'], ['helicopter','Helicóptero','lilac'],
+      ['tractor','Tractor','mint'], ['excavator','Excavadora','sky'], ['crane','Camión grúa','honey']
     ]
   };
 })();
