@@ -72,13 +72,13 @@ main {
 #soundToggle[aria-pressed=false] { color: #877e9f; }
 .screen { display: none; }
 .screen.active { display: block; }
-[data-page=menu] #bar { max-width: none; margin-bottom: 0; height: 0; }
+[data-page=menu] #bar { max-width: none; height: calc(var(--inner) * .145); margin-bottom: calc(var(--inner) * .035); }
 [data-page=menu] #pageTitle {
-  position: absolute; top: 0; width: 100%; height: calc(var(--inner) * .221);
+  position: static; width: 100%; height: 100%; overflow: hidden;
   display: flex; justify-content: center; align-items: center; -webkit-text-stroke: 0;
 }
 .logo { width: min(56vw, calc(var(--inner) * .78), 640px); height: 100%; }
-#menuScreen { padding-top: calc(var(--inner) * .24); }
+
 .games, #gallery {
   display: grid; margin: auto; gap: var(--gap);
   grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(0,1fr));
@@ -120,8 +120,7 @@ main {
     grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(3,minmax(0,1fr));
   }
   .game { font-size: clamp(20px,5.5vw,35px); padding: 3% 0 8%; }
-  #menuScreen { padding-top: calc(var(--inner) * .174); }
-  [data-page=menu] #pageTitle { height: calc(var(--inner) * .155); }
+
   .logo { width: min(72vw,calc(var(--inner) * .58)); }
   .sun { width: 14vw; top: 3%; left: 1%; }
   .plane { display: none; }
@@ -132,14 +131,14 @@ main {
 @media (max-width: 550px) and (orientation: portrait) {
   .logo { width: 81vw; }
   .sun { width: 17vw; top: 2%; }
-  [data-page=menu] #pageTitle { top: 12px; }
+
   .game { padding: 4% 0 10%; }
   .portrait-bushes { transform: translateY(3px); }
   .meadow { height: 13%; width: 153%; left: -26.5%; }
 }
 @media (max-width: 550px) and (max-height: 710px) and (orientation: portrait) {
   .logo { width: 73vw; }
-  [data-page=menu] #pageTitle { top: 15px; }
+
   .game { padding: 2% 0 7%; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
@@ -149,10 +148,7 @@ main {
   .sun { width: 14vh; }
   .logo { width: calc(var(--inner) * .89); }
 }
-@media (min-height: 1130px) and (min-aspect-ratio: 91/100) {
-  #menuScreen { padding-top: calc((var(--inner) - 610px) * .55); }
-  [data-page=menu] #pageTitle { height: 150px; top: calc((var(--inner) - 610px) * .55 - 190px); }
-}
+
 
 /* The activity screens leave the centre of the sky clear for the game. */
 body:not([data-page=menu]) .plane, body:not([data-page=menu]) .sun { display: none; }
@@ -323,12 +319,12 @@ body:not([data-page=menu]) .meadow { height: 14%; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-#menuScreen {padding-top:calc(var(--inner)*.15)}
+
 .games {height:min(calc(var(--inner)*.79),65vw,750px);grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,.52fr)}
 #openWash {grid-column:1/-1;flex-direction:row;padding:0;gap:12px}
 #openWash canvas {height:100%;width:auto}
 @media(max-aspect-ratio:9/10){
-  .games {grid-template-rows:repeat(3,minmax(0,1fr)) minmax(0,.66fr);height:calc(var(--inner)*.81)}
+  .games {grid-template-rows:repeat(3,minmax(0,1fr)) minmax(0,.66fr);height:calc(var(--inner)*.79)}
 }
 #washScreen.active {display:flex;flex-direction:column;align-items:center;justify-content:center;
  height:var(--play-h);gap:clamp(6px,1.4vmin,16px);touch-action:none}
@@ -344,4 +340,4 @@ body:not([data-page=menu]) .meadow { height: 14%; }
 .washTools button:disabled {opacity:.68}
 .washTools button:enabled {animation:washPulse 1s ease-in-out infinite alternate}
 @keyframes washPulse {to {transform:translateY(-5px) scale(1.06)}}
-[data-page=menu] #pageTitle {height:calc(var(--inner)*.145)}
+
