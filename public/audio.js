@@ -51,6 +51,8 @@
   // Model the resonances of struck objects. Each mode has a different decay time.
   // [frequency ratio, relative amplitude, time to decay by 1/e in seconds]
   const voices={
+    piano:[[1,.88,.34],[2.001,.33,.23],[3.005,.19,.16],[4.012,.09,.11]],
+    xylo:[[1,1,.17],[3.98,.33,.045],[9.2,.09,.023]],
     wood: [[1,1,.024],[1.53,.39,.014],[2.12,.24,.011],[3.56,.31,.007],[5.3,.14,.006]],
     bar: [[1,1,.083],[2,.09,.037],[3.98,.32,.022],[9.1,.08,.012]],
     bell: [[1,.82,.18],[2.003,.24,.105],[2.76,.18,.069],[4.09,.12,.045],[5.42,.065,.028]]
@@ -99,6 +101,45 @@
   }
   function strike(voice,hz,level,delay=0,variation=.009) {
     source(hit(voice,hz),level,1+variation*(Math.random()-.5),delay);
+  }
+  // Render each pitch once. Independent sources let notes overlap on a chord.
+  function instrument(kind,semitone){
+    play(()=>{
+      const hz=261.625565*Math.pow(2,semitone/12);
+      if(kind==='piano'||kind==='xylo'){
+        strike(kind,kind==='xylo'?hz*2:hz,.16,0,0);
+        return;
+      }
+      const drums=kind==='drums';
+      const buffer=sample(kind+semitone,drums ? .6:.8,data=>{
+        let prev=0;
+        for(let i=0;i<data.length;i++){
+          const t=i/rate, k=2*Math.PI;
+          let value;
+          if(drums){
+            const noise=Math.random()*2-1;
+            const tone=Math.sin(k*([58,170,130,320][semitone]*t-2*Math.exp(-40*t)));
+            value=[tone,noise*.66+tone*.36,tone,(noise-prev)*.42][semitone];
+            prev=noise;
+            value*=Math.exp(-t*[9,16,11,8][semitone]);
+          }else{
+            const phase=k*hz*(t+.002*Math.exp(-t*48)+.00013*Math.sin(32*t));
+            value=(Math.sin(phase)+.35*Math.sin(2*phase)+.17*Math.sin(3*phase))*
+              Math.exp(-3.8*t)*Math.min(1,t*45);
+          }
+          data[i]=value*Math.min(1,i/20,(data.length-i)/300);
+        }
+      });
+      source(buffer,drums ? .34:.17,1);
+    });
+  }
+  function chew(){
+    play(()=>{
+      const crunch=sample('crunch',.14,data=>{
+        for(let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*Math.exp(-32*i/rate);
+      });
+      [0,.17,.34].forEach((delay,i)=>source(crunch,.15,.65+i*.12,delay));
+    });
   }
   function wash(step){
     play(()=>source(sample("wash"+step,.32,data=>{
@@ -233,7 +274,7 @@
   window.addEventListener('pageshow',recover);
   window.addEventListener('focus',recover);
   window.pequejuegosSounds={
-    wash,tap,pickup,snap,correct,finish,wrongAnswer:()=>miss(true),backgroundError:()=>miss(false),
+    instrument,chew,wash,tap,pickup,snap,correct,finish,wrongAnswer:()=>miss(true),backgroundError:()=>miss(false),
     startScrape,moveScrape,stopScrape,setEnabled,isEnabled:()=>enabled
   };
 })(window,document,navigator);

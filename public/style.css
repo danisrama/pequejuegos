@@ -320,12 +320,6 @@ body:not([data-page=menu]) .meadow { height: 14%; }
 }
 
 
-.games {height:min(calc(var(--inner)*.79),65vw,750px);grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,.52fr)}
-#openWash {grid-column:1/-1;flex-direction:row;padding:0;gap:12px}
-#openWash canvas {height:100%;width:auto}
-@media(max-aspect-ratio:9/10){
-  .games {grid-template-rows:repeat(3,minmax(0,1fr)) minmax(0,.66fr);height:calc(var(--inner)*.79)}
-}
 #washScreen.active {display:flex;flex-direction:column;align-items:center;justify-content:center;
  height:var(--play-h);gap:clamp(6px,1.4vmin,16px);touch-action:none}
 #washScreen canvas {width:100%;max-width:calc((var(--play-h) - min(16vw,13vh,106px) - 84px)*1.548);
@@ -341,3 +335,64 @@ body:not([data-page=menu]) .meadow { height: 14%; }
 .washTools button:enabled {animation:washPulse 1s ease-in-out infinite alternate}
 @keyframes washPulse {to {transform:translateY(-5px) scale(1.06)}}
 
+/* Nine equal cards, with a separate header above the grid. */
+.games {
+  grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));
+  height:min(calc(var(--inner)*.79),850px);
+}
+.games .game {padding:1% 0 min(1.3vh,12px);font-size:clamp(14px,min(3.35vw,3.3vh),32px)}
+#openWash canvas {object-fit:contain;flex:1 1 0;height:0;width:95%;min-height:0}
+@media(max-aspect-ratio:9/10){
+  .games {width:var(--play-w);gap:2vw;height:min(calc(var(--inner)*.79),130vw)}
+  .games .game {border-radius:5vw;font-size:min(4vw,27px)}
+}
+#feedScreen.active,#musicScreen.active {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:var(--play-h);gap:var(--gap);touch-action:none
+}
+.diner {position:relative;width:min(61vw,calc(var(--play-h)*.68));height:min(55vw,calc(var(--play-h)*.61))}
+.diner svg,.tray svg {width:100%;height:100%;pointer-events:none}
+.wish {position:absolute;right:-28%;top:0;width:39%;height:43%;background:white;
+  box-shadow:var(--shadow);border-radius:50%;padding:3%}
+.wish:after {content:"";position:absolute;bottom:-6%;left:5%;width:17%;height:17%;border-radius:50%;background:white}
+.eating .wish {visibility:hidden}
+.eating:after {content:"♥";position:absolute;top:0;right:-7%;color:#fb526a;font-size:12vmin;
+  text-shadow:0 3px white;animation:happy .5s ease-out both}
+@keyframes happy {from{transform:translateY(60%) scale(.1)}to{transform:translateY(-25%) scale(1.2)}}
+.bite {transform-origin:100px 146px}
+.eating .bite {animation:chomp .17s 3}
+@keyframes chomp {50%{transform:scaleY(.14)}}
+.tray,.instruments {display:flex;align-items:center;justify-content:center;gap:2vmin}
+.tray button,.instruments button,.keys {
+  border-radius:4vmin;background:#fff;box-shadow:var(--shadow);color:var(--ink)
+}
+.tray button {position:relative;width:min(28vw,calc(var(--play-h)*.29));height:min(26vw,calc(var(--play-h)*.27));
+ padding:1vmin;touch-action:none;transition:none}
+.tray button:active {z-index:3}
+.instruments button {min-height:40px;padding:1.2vmin 1.65vmin;font-size:min(4vw,3.8vh,26px);border:3px solid white}
+.instruments button[aria-pressed=true] {background:#ffe168}
+.keys {position:relative;display:flex;align-items:center;width:min(100%,1150px);
+ height:min(62vw,calc(var(--play-h)*.72),490px);background:#403961;border:1vmin solid white;
+ touch-action:none;overflow:hidden}
+.keys button {height:100%;min-width:0;flex:1;border-radius:1.8vmin;
+ background:var(--tone);border:2px solid #403961;box-shadow:inset 0 -1vmin #0002,inset 0 1vmin #fff4;
+ touch-action:none;flex-direction:column;font-size:min(4vw,4vh,30px);justify-content:flex-end;padding-bottom:3vmin}
+.keys button>* {pointer-events:none}
+.keys .sharp {position:absolute;top:0;transform:translateX(-50%);background:#312e49;color:white;
+ width:8%;height:57%;font-size:min(2.6vw,2.5vh,20px)}
+.keys button.held {filter:brightness(1.25);box-shadow:inset 0 1.5vmin #0003}
+.xylo button:before,.xylo button:after {content:"";width:2vmin;height:2vmin;border-radius:50%;background:#413757;margin:auto}
+.xylo button {padding:0}
+.choir,.drums {display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(4,minmax(0,1fr));padding:1vmin}
+.choir button,.drums button {justify-content:center;padding:1vmin}
+.choir svg {width:100%;min-height:0;flex:1}
+.choir .held svg {transform:translateY(-6%) scale(1.08)}
+.drums {grid-template-columns:repeat(2,minmax(0,1fr))}
+.drums button {border-radius:50%;border:1vmin solid white;margin:auto;width:88%;height:92%}
+.drums button:last-child {background:radial-gradient(#fff6ad,#ffc13c,#ffe590)}
+@media(orientation:portrait){
+  .choir,.drums {height:min(112vw,calc(var(--play-h)*.74))}
+  .choir {grid-template:repeat(4,minmax(0,1fr))/repeat(2,minmax(0,1fr))}
+}
+.keys button.sharp:active {transform:translateX(-50%)}
+.choir .held .bite {animation:chomp .24s infinite}

@@ -42,7 +42,8 @@
     cancelDrag();
     clearTimeout(timer);
     window.wash.stop();
-    [menu,gallery,match,studio,byId('washScreen')].forEach(el=>el.classList.toggle('active',el===screen));
+    window.playroom.stop();
+    [menu,gallery,match,studio,byId('washScreen'),byId('feedScreen'),byId('musicScreen')].forEach(el=>el.classList.toggle('active',el===screen));
     document.body.dataset.page=screen===menu?'menu':screen.id;
     title.setAttribute('aria-label',label);
     if(screen===menu) title.innerHTML=art.wordmark();
@@ -76,6 +77,12 @@
   }
   document.querySelectorAll('.game').forEach(b=>{
     const game=b.dataset.game;
+    if(game==='feed'||game==='music'){
+      const label=b.textContent;
+      b.insertAdjacentHTML('afterbegin',window.playroom.icon(game));
+      b.onclick=()=>{show(byId(game+'Screen'),label,home);window.playroom.start(game);};
+      return;
+    }
     if(game==='wash'){
       drawings.render(b.querySelector('canvas'),'fire');
       b.onclick=()=>{show(byId('washScreen'),'Lavadero',home); window.wash.start();};
