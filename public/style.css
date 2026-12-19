@@ -322,3 +322,26 @@ body:not([data-page=menu]) .meadow { height: 14%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+#menuScreen {padding-top:calc(var(--inner)*.15)}
+.games {height:min(calc(var(--inner)*.79),65vw,750px);grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,.52fr)}
+#openWash {grid-column:1/-1;flex-direction:row;padding:0;gap:12px}
+#openWash canvas {height:100%;width:auto}
+@media(max-aspect-ratio:9/10){
+  .games {grid-template-rows:repeat(3,minmax(0,1fr)) minmax(0,.66fr);height:calc(var(--inner)*.81)}
+}
+#washScreen.active {display:flex;flex-direction:column;align-items:center;justify-content:center;
+ height:var(--play-h);gap:clamp(6px,1.4vmin,16px);touch-action:none}
+#washScreen canvas {width:100%;max-width:calc((var(--play-h) - min(16vw,13vh,106px) - 84px)*1.548);
+ flex:none;height:auto;
+ min-height:0;object-fit:contain;touch-action:none;border-radius:4vmin}
+.washModes,.washTools {display:flex;gap:2vmin;flex:none}
+#washScreen button {background:#fff;border:3px solid white;box-shadow:0 4px #508ec260;
+ border-radius:20px;padding:4px 12px;font-size:clamp(15px,2.4vmin,23px)}
+#washScreen button[aria-pressed=true] {background:#ffdf66}
+#washScreen .washTools button {width:min(16vw,13vh,106px);height:min(16vw,13vh,106px);padding:4px}
+.washTools svg {width:100%;height:100%}
+.washTools button:disabled {opacity:.68}
+.washTools button:enabled {animation:washPulse 1s ease-in-out infinite alternate}
+@keyframes washPulse {to {transform:translateY(-5px) scale(1.06)}}
+[data-page=menu] #pageTitle {height:calc(var(--inner)*.145)}
