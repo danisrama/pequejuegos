@@ -55,9 +55,10 @@
     window.scrollTo(0,0);
   }
   function home() { show(menu,'Pequejuegos'); }
+  let showGallery;
   function choose() {
     show(gallery,galleryMode==='draw'?'¿Qué pintamos?':'Elige un puzle',home);
-    if(byId('gallery').childElementCount) return;
+    if(showGallery)return showGallery(galleryMode);
     drawings.catalog.forEach(item=>{
       const [id,name,theme]=item;
       const card=button('picture '+theme,name);
@@ -74,6 +75,8 @@
       };
       byId('gallery').appendChild(card);
     });
+    showGallery=window.cardPager(byId('gallery'),9);
+    showGallery(galleryMode);
   }
   document.querySelectorAll('.game').forEach(b=>{
     const game=b.dataset.game;

@@ -240,6 +240,8 @@
     last=performance.now();
     frame=requestAnimationFrame(draw);
   }
+  const vehicleGrid=root.querySelector('#vehicles');
+  let showVehicles;
   function buildGarage(){
     vehicles.forEach((id,i)=>{
       const [,label,theme]=drawings.catalog.find(item=>item[0]===id);
@@ -260,16 +262,20 @@
         sound.pickup();
         resume();
       };
-      garage.appendChild(card);
+      vehicleGrid.appendChild(card);
     });
   }
   choose.onclick=()=>{
     sound.tap();
     if(!garage.hidden){resume();return;}
-    if(!garage.childElementCount)buildGarage();
+    if(!showVehicles){
+      buildGarage();
+      showVehicles=window.cardPager(vehicleGrid,6);
+    }
+    showVehicles('wash');
     cancelAnimationFrame(frame);
     release();
-    Array.from(garage.children).forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
+    Array.from(vehicleGrid.children).forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
     setPicker(true);
   };
   root.addEventListener('keydown',e=>{

@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/sol-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/sol-192.png">
   <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=16">
+  <link rel="stylesheet" href="/style.css?v=17">
   <title>Pequejuegos</title>
 </head>
 <body>
@@ -48,10 +48,10 @@
       </div>
       <canvas width="960" height="620" aria-label="Lava el vehículo"></canvas>
       <div class="washTools"></div>
-      <div id="garage" role="group" aria-label="Elige un vehículo" hidden></div>
+      <div id="garage" class="pager" role="group" aria-label="Elige un vehículo" hidden><div id="vehicles"></div></div>
     </section>
     <section id="homeScreen" class="screen" aria-label="Elige un dibujo">
-      <div id="gallery"></div>
+      <div class="pager"><div id="gallery"></div></div>
     </section>
 
     <section id="shapesScreen" class="screen" aria-label="Encuentra la pareja">
@@ -90,8 +90,9 @@
   <script src="/art.js"></script>
   <script src="/drawings.js?v=16"></script>
   <script src="/audio.js?v=12"></script>
-  <script src="/wash.js?v=16"></script>
+  <script src="/pager.js"></script>
+  <script src="/wash.js?v=17"></script>
   <script src="/play.js?v=15"></script>
-  <script src="/app.js?v=12"></script>
+  <script src="/app.js?v=17"></script>
 </body>
 </html>
