@@ -3,7 +3,7 @@
   const root=document.getElementById('washScreen'), view=root.querySelector('canvas');
   const c=view.getContext('2d'), sound=window.pequejuegosSounds;
   const modes=root.querySelectorAll('.washModes button:not(#chooseVehicle)');
-  const vehicles=['tractor','excavator','crane','fire','garbage','dump','bus','car'];
+  const vehicles=['police','ambulance','roller','patrol','tractor','excavator','crane','fire','garbage','dump','bus','car'];
   const names=['Mojar','Enjabonar','Cepillar','Aclarar','Secar'];
   const icons=[
     '<path fill="#48bafa" d="M40 7Q-8 66 40 72Q88 66 40 7Z"/><path stroke="white" d="M26 48q0 9 10 11"/>',

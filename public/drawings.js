@@ -300,6 +300,90 @@
         spot(0,0,11,gold);
       }));
     }
+    function beacon(x,y){
+      area(box(x-48,y-49,96,55,22),blue,11);
+      gleam('M'+(x-28)+' '+(y-23)+'l10-9',8);
+      line('M'+(x-52)+' '+y+'h104',13);
+    }
+    function police(){
+      const navy='#2762b7';
+      area('M76 309Q76 267 119 267H151L242 154Q270 120 316 120H430Q477 120 507 159L591 267L692 285Q736 292 736 335V413Q736 452 695 452H106Q69 452 69 415Z',white,14);
+      beacon(374,118);
+      area('M202 260L275 170Q288 155 319 155H353V260Z',glass,10);
+      gleam('M275 229l36-48');
+      area('M389 155H430Q462 155 479 181L542 260H389Z',glass,10);
+      passenger(449,219,.75,'cat');
+      line('M389 260h153');
+      area(box(69,302,665,74,14),navy,10);
+      for(let x=112;x<292;x+=48)area(box(x,322,31,31,5),milk,6);
+      area('M338 292Q394 304 449 292V353Q449 396 394 416Q338 396 338 353Z',gold,9);
+      star(394,348,.77,white);
+      area(box(63,291,48,68,16),red,9);
+      area(box(670,305,68,53,18),gold,10);
+      area(box(642,401,106,43,20),navy);
+      wheel(208,447,81);wheel(580,447,81);
+    }
+    function ambulance(){
+      area(box(66,86,396,367,41),white,14);
+      area('M447 453V164H560Q613 164 636 216L681 308Q730 312 730 365V453Z',white,14);
+      beacon(521,162);
+      area('M481 294V200H560Q589 200 603 230L634 294Z',glass,10);
+      passenger(539,254,.78,'bear');
+      line('M481 294h153');
+      area(box(65,332,661,66,14),gold,10);
+      line('M85 366h149l19-20 23 43 23-38 15 15h340',10,red);
+      area('M225 124H301V181H358V257H301V314H225V257H168V181H225Z',green,12);
+      gleam('M246 166v-20h23',8);
+      area(box(88,111,52,40,13),blue,9);
+      area(box(662,335,72,48,13),orange,9);
+      area(box(649,411,96,42,16),teal,10);
+      wheel(196,453,77);wheel(561,453,77);
+    }
+    function roller(){
+      area(box(60,251,399,192,42),orange,14);
+      area('M224 306V127H401L452 306Z',gold,13);
+      area('M252 270V150H377L409 270Z',glass,10);
+      passenger(324,221,1,'bunny');
+      line('M252 270h157');
+      area(box(191,88,256,51,23),orange,12);
+      area(box(305,48,62,43,16),gold,10);
+      area(box(51,214,177,71,26),gold,12);
+      line('M90 237v23M130 237v23M170 237v23',11);
+      wheel(190,423,110);
+      area(box(410,281,218,251,100),'#bacad6',13);
+      area(ellipse(620,407,112,125),'#8698ac',14);
+      area(ellipse(620,407,80,93),'#dbe7ee',10);
+      gleam('M579 358q14-26 39-26');
+      area('M295 320H415L488 376H622Q661 376 661 413Q661 453 622 453H457L386 400H311Z',gold,12);
+      area(ellipse(619,414,19),orange,8);
+      line('M464 385l-17 26M493 399l-16 29M526 399l-16 29',12);
+    }
+    function patrol(){
+      const pine='#127051',dark='#54596a';
+      area(box(48,204,81,192,30),dark,13);
+      line('M55 253h26M55 295h26M55 337h26',9);
+      area('M107 411V136Q107 102 139 102H450Q478 102 494 137L547 253H682Q713 253 713 282V420Z',white,14);
+      area(box(96,84,387,43,19),white,12);
+      beacon(398,86);
+      area(box(139,149,162,100,14),glass,10);
+      line('M220 150v97',9);gleam('M159 214l30-44',10);
+      area('M341 249V150H456L502 249Z',glass,10);
+      passenger(409,209,.75,'bear');
+      line('M341 249h161');
+      area(box(104,271,611,161,19),pine,12);
+      area(box(326,271,175,154,11),white,10);
+      area(box(342,286,40,15,7),dark,6);
+      at(419,356,1,()=>{
+        line('M-28 29L27-24M-27-24L27 29',11,pine);
+        area('M-25-37L-14-23H14L25-37L9-33L0-46L-9-33Z',gold,5);
+        area(ellipse(0,0,13),gold,6);
+      });
+      area(box(103,291,35,67,10),red,8);
+      area(box(634,277,81,98,10),dark,9);
+      area(ellipse(677,322,29),milk,8);
+      area(box(89,403,652,42,12),dark,11);
+      wheel(225,448,91);wheel(596,448,91);
+    }
     function tractor(){
       area(box(539,156,39,170,15),'#686886');
       area(box(524,143,69,34,14),milk,10);
@@ -438,7 +522,7 @@
         area(ellipse(0,0,30),milk,10);
       });
     }
-    const subjects={tractor,excavator,crane:()=>truck("crane"),garbage:()=>truck('garbage'),fire:()=>truck('fire'),dump:()=>truck('dump'),boat,plane,helicopter,cat,fish,flower,dog,robot,tree,car,sun,cloud,mountain,house,bus};
+    const subjects={police,ambulance,roller,patrol,tractor,excavator,crane:()=>truck("crane"),garbage:()=>truck('garbage'),fire:()=>truck('fire'),dump:()=>truck('dump'),boat,plane,helicopter,cat,fish,flower,dog,robot,tree,car,sun,cloud,mountain,house,bus};
     subjects[subject]();
     c.restore();
   }
@@ -451,7 +535,9 @@
       ['sun','Sol','mint'], ['cloud','Nube','rose'], ['mountain','Montaña','lime'], ['house','Casa','lilac'],
       ['garbage','Basura','mint'], ['fire','Bomberos','honey'], ['dump','Volquete','sky'],
       ['boat','Barco','rose'], ['plane','Avión','lime'], ['helicopter','Helicóptero','lilac'],
-      ['tractor','Tractor','mint'], ['excavator','Excavadora','sky'], ['crane','Camión grúa','honey']
+      ['tractor','Tractor','mint'], ['excavator','Excavadora','sky'], ['crane','Camión grúa','honey'],
+      ['police','Policía','sky'], ['ambulance','Ambulancia','rose'],
+      ['roller','Apisonadora','honey'], ['patrol','Guardia Civil','mint']
     ]
   };
 })();
