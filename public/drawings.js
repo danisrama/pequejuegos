@@ -522,7 +522,49 @@
         area(ellipse(0,0,30),milk,10);
       });
     }
-    const subjects={police,ambulance,roller,patrol,tractor,excavator,crane:()=>truck("crane"),garbage:()=>truck('garbage'),fire:()=>truck('fire'),dump:()=>truck('dump'),boat,plane,helicopter,cat,fish,flower,dog,robot,tree,car,sun,cloud,mountain,house,bus};
+    function locomotive() {
+      // A classic steam engine, with large, individually paintable panels.
+      area(box(91,365,580,80,22),red,14);
+      // Cowcatcher, buffer and the forward running board.
+      area('M645 394H693L749 478H632Z',red,12);
+      line('M668 416l-9 49M687 430l4 35M707 452l10 13',8);
+      area(box(656,358,67,35,15),milk,10);
+      // Cab at the rear.
+      area(box(100,166,224,233,27),green,14);
+      area(box(132,207,144,122,22),glass,11);
+      passenger(203,277,.92,'bear');
+      line('M145 329h118',10);
+      gleam('M151 242v-12q0-9 12-9',8);
+      area(box(76,145,262,47,22),red,12);
+      gleam('M103 162h165',9);
+      area(box(134,345,120,30,11),gold,9);
+      // Steam dome and flared chimney rise above the boiler.
+      area('M355 248V205Q355 171 396 171Q437 171 437 205V248Z',gold,12);
+      area(box(344,219,104,27,12),orange,9);
+      area('M554 251L544 143H606L596 251Z',ink,12);
+      area('M530 117Q530 105 542 105H609Q621 105 621 117L614 143Q612 151 602 151H549Q539 151 537 143Z',red,11);
+      gleam('M553 122h44',7);
+      // Cylindrical boiler and round smokebox at the front.
+      area(box(281,239,355,152,61),teal,14);
+      area(box(327,239,34,152,14),gold,10);
+      area(box(496,239,34,152,14),gold,10);
+      gleam('M377 261h99',11);
+      area(box(565,237,85,157,39),'#555776',12);
+      area(ellipse(634,315,41,71),'#747996',11);
+      area(ellipse(640,315,20,36),gold,9);
+      area(box(608,201,57,45,17),gold,10);
+      gleam('M624 216h15',7);
+      area(box(83,380,587,42,18),red,12);
+      // Driving wheels and a smaller leading wheel.
+      [183,340,497].forEach(x=>{
+        wheel(x,453,73);
+        line('M'+x+' 410v20M'+x+' 476v20M'+(x-43)+' 453h20M'+(x+23)+' 453h20',7);
+      });
+      wheel(639,454,48);
+      area(box(171,458,338,25,11),gold,8);
+      [183,340,497].forEach(x=>area(ellipse(x,470,10),milk,6));
+    }
+    const subjects={locomotive,police,ambulance,roller,patrol,tractor,excavator,crane:()=>truck("crane"),garbage:()=>truck('garbage'),fire:()=>truck('fire'),dump:()=>truck('dump'),boat,plane,helicopter,cat,fish,flower,dog,robot,tree,car,sun,cloud,mountain,house,bus};
     subjects[subject]();
     c.restore();
   }
@@ -537,7 +579,8 @@
       ['boat','Barco','rose'], ['plane','Avión','lime'], ['helicopter','Helicóptero','lilac'],
       ['tractor','Tractor','mint'], ['excavator','Excavadora','sky'], ['crane','Camión grúa','honey'],
       ['police','Policía','sky'], ['ambulance','Ambulancia','rose'],
-      ['roller','Apisonadora','honey'], ['patrol','Guardia Civil','mint']
+      ['roller','Apisonadora','honey'], ['patrol','Guardia Civil','mint'],
+      ['locomotive','Locomotora de vapor','honey']
     ]
   };
 })();
