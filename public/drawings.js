@@ -7,6 +7,7 @@
     pink='#ff8dae', blue='#5bbafb', glass='#a4e6ff', teal='#36d4be', leaf='#77d963',
     green='#26b981', violet='#ac8bff', cream='#ffe5ad', brown='#c27a50', milk='#fff4d8';
   const tau=Math.PI*2;
+  const animalArt=new Map();
   const path=d=>typeof d==='string' ? new Path2D(d) : d;
   function ellipse(x,y,rx,ry=rx,angle=0) {
     const p=new Path2D();
@@ -624,13 +625,63 @@
       spot(488,248,17,pink); spot(692,259,10,ink);
       [191,267,343].forEach(x=>area(ellipse(x,310,24,17),green,7));
     }
+    // Feeding portraits share their geometry with print/paint/puzzle.
+    // Outlined regions are paintable; small unoutlined details remain ink.
+    function portrait(root) {
+      at(100,30,3,()=>{
+        function visit(el,style) {
+          const attr=name=>el.getAttribute(name);
+          const num=(name, fallback=0)=>attr(name)===null?fallback:Number(attr(name));
+          const fillColor=attr('fill')||style.fill;
+          const strokeColor=attr('stroke')||style.stroke;
+          const strokeWidth=num('stroke-width',style.width);
+          // The feeding-only ground shadow is not part of the animal.
+          if(num('opacity',1)<.5)return;
+          c.save();
+          // Only the local portraits' translate, scale and rotate transforms.
+          (attr('transform')||'').replace(/(translate|scale|rotate)\(([^)]+)\)/g,(_,kind,args)=>{
+            const [a,b,d]=args.trim().split(/[ ,]+/).map(Number);
+            if(kind==='translate')c.translate(a,b||0);
+            else if(kind==='scale')c.scale(a,b===undefined?a:b);
+            else{
+              c.translate(b||0,d||0); c.rotate(a*Math.PI/180); c.translate(-(b||0),-(d||0));
+            }
+            return '';
+          });
+          let shape;
+          switch(el.localName){
+            case 'path': shape=path(attr('d')); break;
+            case 'circle': shape=ellipse(num('cx'),num('cy'),num('r')); break;
+            case 'ellipse': shape=ellipse(num('cx'),num('cy'),num('rx'),num('ry')); break;
+            case 'rect': shape=box(num('x'),num('y'),num('width'),num('height'),num('rx')); break;
+          }
+          if(shape){
+            if(fillColor!=='none'){
+              if(strokeColor==='none')detail(shape,fillColor);
+              else area(shape,fillColor,Math.min(5,strokeWidth));
+            }else if(strokeColor!=='none')line(shape,strokeWidth,strokeColor);
+          }
+          Array.from(el.children).forEach(child=>visit(child,{fill:fillColor,stroke:strokeColor,width:strokeWidth}));
+          c.restore();
+        }
+        visit(root,{fill:'#fff',stroke:'#413757',width:6});
+      });
+    }
     const subjects={trex,bronto,ptero,croc,locomotive,police,ambulance,roller,patrol,tractor,excavator,crane:()=>truck("crane"),garbage:()=>truck('garbage'),fire:()=>truck('fire'),dump:()=>truck('dump'),boat,plane,helicopter,cat,fish,flower,dog,robot,tree,car,sun,cloud,mountain,house,bus};
-    subjects[subject]();
+    if(animalArt.has(subject))portrait(animalArt.get(subject));
+    else subjects[subject]();
     c.restore();
   }
 
   window.drawings={
     render,
+    addAnimal(id,name,theme,markup){
+      if(this.catalog.some(item=>item[0]===id||item[1]===name))return;
+      // Only local, original illustration markup is registered here.
+      const doc=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+markup+'</svg>','image/svg+xml');
+      animalArt.set(id,doc.documentElement);
+      this.catalog.push([id,name,theme]);
+    },
     catalog:[
       ['car','Coche','honey'], ['bus','Autobús','sky'], ['cat','Gato','rose'], ['dog','Perro','mint'],
       ['fish','Pez','sky'], ['flower','Flor','lilac'], ['robot','Robot','honey'], ['tree','Árbol','lime'],

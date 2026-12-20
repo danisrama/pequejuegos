@@ -68,6 +68,14 @@
     }
     meals.push(foods.indexOf(meal));
   });
+  // Every feeding animal is also available in the drawing and puzzle gallery.
+  // Keep the existing dedicated cat/dog cards and use the full-body cow here.
+  const animalThemes=['mint','rose','honey','sky','lime','lilac'];
+  pets.forEach((name,i)=>{
+    const id='animal-'+name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    window.drawings.addAnimal(id,name,animalThemes[i%animalThemes.length],
+      i===2?window.feedingAnimals.cow():animal(i));
+  });
   function icon(game){
     if(game==='feed') return svg(animal(0)+'<g transform="translate(114 90) scale(.5)">'+food[0]+'</g>','toy');
     return svg('<g transform="rotate(-12 100 90)">'+colors.slice(0,5).map((color,i)=>

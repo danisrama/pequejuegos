@@ -88,10 +88,41 @@
     e(124,62,13,16,'#fff9df','stroke="none"')+e(166,59,13,16,'#fff9df','stroke="none"')+
     eye(127,64,7)+eye(169,61,7)+blush(112,107)+blush(179,107)+
     mouth(151,128,23,8)+line('M96 148l-8 9m47-7-5 7m31-7 13 7');
+  // Three-quarter view: the head turns towards the child while the body
+  // and four staggered legs give the animal depth.
+  const cow=()=>shadow()+
+    p('M44 76Q10 59 15 105L22 121','none','stroke-width="5"')+
+    e(22,125,7,10,'#665378')+
+    leg(61,116,'#e2dce8','#665378')+leg(115,111,'#e2dce8','#665378')+
+    e(91,101,63,42,'#fff9ee')+
+    p('M39 81Q49 60 76 60Q91 76 75 94Q52 106 39 81Z','#665378')+
+    p('M87 116Q100 86 122 95Q144 105 130 133Q103 146 87 116Z','#665378')+
+    e(82,137,19,10,'#ffb5bd')+p('M75 143v8m13-9v8','none','stroke="#a75b78" stroke-width="4"')+
+    leg(43,119,'#fff9ee','#665378')+leg(111,120,'#fff9ee','#665378')+
+    p('M111 57Q105 25 119 18Q122 37 137 42M157 39Q178 15 181 27Q181 44 169 53','#ffd486')+
+    e(119,59,23,11,'#665378','transform="rotate(18 119 59)"')+
+    e(175,53,18,10,'#665378','transform="rotate(-24 175 53)"')+
+    p('M116 57Q138 36 165 47Q185 59 187 90L191 106Q194 129 163 134Q127 134 117 108Q103 80 116 57Z','#fff9ee')+
+    p('M116 57Q129 43 148 45Q155 67 135 77Q118 78 116 57Z','#665378')+
+    eye(143,80,7)+eye(174,77,5)+blush(132,94)+
+    e(165,112,29,19,'#ffb5bd')+c(155,107,4,'#a75b78','stroke="none"')+c(177,106,4,'#a75b78','stroke="none"')+
+    mouth(168,124,11,5);
+  const sheep=()=>shadow()+e(31,83,16,13,'#fff5dc')+
+    leg(56,116,'#a79bb8','#625770')+leg(112,111,'#a79bb8','#625770')+
+    p('M36 72Q24 51 49 47Q52 29 77 39Q98 25 113 40Q139 31 146 54Q165 59 157 79Q171 101 153 115Q153 137 127 136Q114 153 92 141Q72 153 55 139Q32 140 32 119Q13 104 31 87Q21 77 36 72Z','#fff5dc')+
+    leg(45,121,'#e4b7a0','#625770')+leg(111,122,'#e4b7a0','#625770')+
+    line('M49 66q10-11 20 0m18-17q11-10 21 0M37 99q13-9 23 3m18-17q12-12 24 0m-19 32q12-10 23 2')+
+    e(130,61,24,12,'#e4b7a0','transform="rotate(24 130 61)"')+
+    e(177,57,18,10,'#e4b7a0','transform="rotate(-23 177 57)"')+
+    p('M119 65Q130 44 158 49Q180 56 184 83L190 101Q192 125 165 134Q136 136 120 114Q105 91 119 65Z','#e4b7a0')+
+    p('M115 70Q102 59 116 49Q110 33 130 34Q140 19 153 35Q176 26 181 46Q195 55 181 68Q164 60 157 75Q143 60 132 75Q123 77 115 70Z','#fff5dc')+
+    eye(142,84,7)+eye(171,81,5)+blush(133,101)+
+    e(166,109,20,13,'#f2cdb4')+p('M159 103q7-4 14 0l-7 6Z','#625770','stroke="none"')+
+    mouth(168,123,11,6);
   const items=[
     ['Ratón','Queso',mouse],['Gallina','Maíz',hen],['Caballo','Manzana',horse],['Lobo','Carne',wolf],
     ['Ardilla','Avellana',squirrel],['Panda','Bambú',panda],['Pingüino','Pescado',penguin],
-    ['Canguro','Hierba',kangaroo],['Tortuga','Lechuga',turtle],['Rana','Mosca',frog]
+    ['Canguro','Hierba',kangaroo],['Tortuga','Lechuga',turtle],['Rana','Mosca',frog],['Oveja','Hierba',sheep]
   ];
   const foods={
     Queso:p('M20 92L117 35L183 79V139L20 153Z','#ffd15a')+p('M20 92L183 79L117 35Z','#fff0a4')+
@@ -111,5 +142,5 @@
       e(104,110,30,39,'#77758f')+c(104,73,25,'#77758f')+c(89,64,12,'#d96a7c')+c(119,64,12,'#d96a7c')+
       line('M81 103L49 115M81 121L46 141M126 103l31 12m-31 6 36 20M96 45L87 29m24 16 12-17')
   };
-  window.feedingAnimals={items,foods};
+  window.feedingAnimals={items,foods,cow};
 })();
