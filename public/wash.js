@@ -13,7 +13,7 @@
     '<path fill="#ff807a" d="M23 45L33 71H45L40 42M32 13L62 22V42L32 51A20 20 0 1 1 32 13Z"/><path stroke="#499edd" d="M69 25h6M69 38h6"/>'
   ];
   let auto=false,index=0,step,state,elapsed,frame,last,point,pointer,previous,nextSound;
-  let cells,particles=[],covered;
+  let cells,particles=[],surface,pending,remaining,totalSurface;
   const buttons=names.map((name,i)=>{
     const b=document.createElement('button');
     b.setAttribute('aria-label',name);
@@ -54,6 +54,12 @@
     drawings.render(clean.canvas,vehicles[index]);
     const data=clean.getImageData(0,0,800,600).data;
     cells=[];
+    // Use the visible silhouette, not the rectangular canvas or a sparse grid.
+    surface=new Uint8Array(800*600);
+    totalSurface=0;
+    for(let i=0;i<surface.length;i++){
+      if(data[i*4+3]>128){surface[i]=1;totalSurface++;}
+    }
     for(let y=5;y<600;y+=10) for(let x=5;x<800;x+=10){
       if(data[(800*y+x)*4+3]>128) cells.push({x,y});
     }
@@ -70,8 +76,7 @@
     step=0; state='enter'; elapsed=0; particles=[]; phase();
   }
   function phase(){
-    covered=0; previous=null;
-    cells.forEach(cell=>cell.hit=false);
+    pending=surface.slice(); remaining=totalSurface; previous=null;
     target.clearRect(0,0,800,600);
     target.drawImage(step<2?current.canvas:clean.canvas,0,0);
     target.globalCompositeOperation='source-atop';
@@ -93,27 +98,37 @@
     patch.clearRect(0,0,800,600);
     panel();
   }
-  // Reveal the next finish along a continuous stroke, even between sparse touch events.
+  // Reveal a continuous capsule and count exactly the same footprint on the silhouette.
   function stroke(p){
     const a=previous||p, dx=p.x-a.x,dy=p.y-a.y;
     previous=p;
-    const r=auto?72:102;
+    const r=auto?72:102, length2=dx*dx+dy*dy;
+    const left=Math.min(p.x,a.x)-r,right=Math.max(p.x,a.x)+r;
+    const top=auto?0:Math.min(p.y,a.y)-r,bottom=auto?600:Math.max(p.y,a.y)+r;
     patch.save(); patch.beginPath();
-    if(auto) patch.rect(Math.min(p.x,a.x)-r,0,Math.abs(dx)+2*r,600);
+    if(auto) patch.rect(left,0,right-left,600);
+    else if(!length2) patch.arc(p.x,p.y,r,0,Math.PI*2);
     else {
-      const n=Math.ceil(Math.hypot(dx,dy)/50)||1;
-      for(let i=1;i<=n;i++){
-        const x=a.x+dx*i/n,y=a.y+dy*i/n;
-        patch.moveTo(x+r,y);patch.arc(x,y,r,0,Math.PI*2);
-      }
+      const angle=Math.atan2(dy,dx);
+      patch.arc(a.x,a.y,r,angle+Math.PI/2,angle+3*Math.PI/2);
+      patch.arc(p.x,p.y,r,angle-Math.PI/2,angle+Math.PI/2);
+      patch.closePath();
     }
     patch.clip(); patch.drawImage(target.canvas,0,0); patch.restore();
-    if(!auto) cells.forEach(cell=>{
-      if(cell.hit) return;
-      const x=cell.x-a.x,y=cell.y-a.y;
-      const t=Math.max(0,Math.min(1,(x*dx+y*dy)/(dx*dx+dy*dy||1)));
-      if((x-dx*t)**2+(y-dy*t)**2<r*r){cell.hit=true;covered++;}
-    });
+
+    // Track individual visible pixels; repeated passes cannot increase coverage.
+    // Only inspect pixels inside the stroke bounds to keep touch input responsive.
+    const x0=Math.max(0,Math.floor(left)), x1=Math.min(800,Math.ceil(right));
+    const y0=Math.max(0,Math.floor(top)), y1=Math.min(600,Math.ceil(bottom));
+    for(let y=y0;y<y1;y++) for(let x=x0;x<x1;x++){
+      const i=y*800+x;
+      if(!pending[i]) continue;
+      const px=x+.5-a.x,py=y+.5-a.y;
+      const t=Math.max(0,Math.min(1,(px*dx+py*dy)/(length2||1)));
+      if(auto?x+.5>=left&&x+.5<=right:(px-dx*t)**2+(py-dy*t)**2<=r*r){
+        pending[i]=0;remaining--;
+      }
+    }
   }
   function release(){pointer=null;point=previous=null;}
   function run(){
@@ -202,7 +217,7 @@
     if(state==='running'){
       point={x:800*elapsed/2300,y:280};stroke(point);
       if(elapsed>=2300)complete();
-    }else if(state==='ready'&&covered>=cells.length*.7)complete();
+    }else if(state==='ready'&&remaining===0)complete();
     drawGarage();
     if((state==="enter" || state==="exit") && now>nextSound){sound.wash(6);nextSound=now+205;}
     c.save();
