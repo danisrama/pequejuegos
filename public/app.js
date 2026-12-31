@@ -40,6 +40,7 @@
   function show(screen,label,goBack,backLabel='Inicio') {
     stopDrawing();
     cancelDrag();
+    stopPuzzleMotion();
     clearTimeout(timer);
     window.wash.stop();
     window.playroom.stop();
@@ -293,7 +294,10 @@
 
   // A puzzle can start with the actual painting, or with a coloured illustration.
   const board=byId('board'),tray=byId('tray'),message=byId('message'),next=byId('celebrate');
-  let selected=null, drag=null, placed=0;
+  let selected=null, drag=null, placed=0, puzzleSource=null, motion=null;
+  function stopPuzzleMotion(){
+    if(motion){motion.stop();motion=null;}
+  }
   function startPuzzle(useDrawing) {
     fromPaper=useDrawing;
     show(studio,subject[1],useDrawing ? paintView : choose,useDrawing ? 'Volver a pintar' : 'Puzles');
@@ -311,6 +315,7 @@
       c.globalCompositeOperation='destination-over';
       c.fillStyle='white'; c.fillRect(0,0,w,h);
     }
+    puzzleSource=source;
     const preview=surface(400,300);
     preview.getContext('2d').drawImage(source,0,0,400,300);
     board.appendChild(preview);
@@ -398,6 +403,25 @@
     sounds.finish();
     message.textContent='¡Lo has conseguido!';
     puzzle.classList.add('solved');
+    // Replace the four tiles with one seamless, replayable picture.
+    const replay=button('puzzle-replay','Volver a animar '+subject[1]);
+    const image=surface(480,360);
+    replay.appendChild(image);
+    const reduced=window.puzzleMotion.reduced();
+    if(!reduced){
+      const icon=document.createElement('span');
+      icon.className='puzzle-replay-icon';icon.setAttribute('aria-hidden','true');
+      icon.innerHTML=art.icon('reset');
+      replay.appendChild(icon);
+    }else{
+      replay.disabled=true;
+      replay.setAttribute('aria-label',subject[1]);
+    }
+    board.textContent='';
+    board.appendChild(replay);
+    motion=window.puzzleMotion.create(image,subject[0],puzzleSource,fromPaper);
+    replay.onclick=()=>{if(motion){sounds.tap();motion.play();}};
+    motion.play();
     next.hidden=false;
     next.innerHTML=art.icon(fromPaper?'back':'next')+(fromPaper?'Seguir pintando':'Otro puzle');
   }
@@ -414,7 +438,7 @@
       sounds.backgroundError();
     }
   },true);
-  function interrupt() { stopDrawing(); cancelDrag(); }
+  function interrupt() { stopDrawing(); cancelDrag(); if(motion)motion.stop(); }
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) interrupt(); });
   window.addEventListener('pagehide',interrupt);
   window.addEventListener('blur',interrupt);
@@ -430,3 +454,4 @@
     });
   }
 })();
+

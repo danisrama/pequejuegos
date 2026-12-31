@@ -33,7 +33,7 @@
       '<path d="M89 118Q100 113 111 118L100 127Z" fill="'+(cat?'pink':'#413757')+'"/>'+
       (i===4?mirror('<circle cx="78" cy="130" r="4" fill="#a66443" stroke="none"/>'):mirror('<path d="M58 125L19 119M59 135L23 143" stroke-width="4"/>'));
     const mouth='<g class="bite"><ellipse cx="100" cy="146" rx="16" ry="12" fill="#612e49"/><path d="M92 151Q100 145 108 151" stroke="#ff8494"/></g>';
-    const trunk=i===9?'<path fill="#9bcdec" d="M86 111Q79 175 31 164Q9 159 17 141Q21 132 35 140Q72 149 64 115"/><path d="M61 132l15 5M52 142l10 9" stroke-width="4"/>':'';
+    const trunk=i===9?'<g class="trunk"><path fill="#9bcdec" d="M86 111Q79 175 31 164Q9 159 17 141Q21 132 35 140Q72 149 64 115"/><path d="M61 132l15 5M52 142l10 9" stroke-width="4"/></g>':'';
     return mane+mirror(ear)+face+marks+eyes+muzzle+mouth+trunk;
   }
   function animal(i){
@@ -243,4 +243,5 @@
     stop(){clearTimeout(timer);reset();}
   };
 })();
+
 
