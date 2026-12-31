@@ -1,0 +1,167 @@
+id,texto o escena,archivo,inicio_s,duracion_s,origen,estado
+l0,a,public/discover/l0.mp3,0.2,0.43,Sound · voz sintética,provisional
+l1,be,public/discover/l0.mp3,0.78,0.51,Sound · voz sintética,provisional
+l2,ce,public/discover/l0.mp3,1.44,0.54,Sound · voz sintética,provisional
+l3,de,public/discover/l0.mp3,2.13,0.53,Sound · voz sintética,provisional
+l4,e,public/discover/l0.mp3,2.81,0.44,Sound · voz sintética,provisional
+l5,efe,public/discover/l0.mp3,3.4,0.63,Sound · voz sintética,provisional
+l6,ge,public/discover/l0.mp3,4.18,0.43,Sound · voz sintética,provisional
+l7,hache,public/discover/l0.mp3,4.76,0.65,Sound · voz sintética,provisional
+l8,i,public/discover/l0.mp3,5.56,0.47,Sound · voz sintética,provisional
+l9,jota,public/discover/l0.mp3,6.18,0.65,Sound · voz sintética,provisional
+l10,ka,public/discover/l0.mp3,6.98,0.4,Sound · voz sintética,provisional
+l11,ele,public/discover/l1.mp3,0.2,0.59,Sound · voz sintética,provisional
+l12,eme,public/discover/l1.mp3,0.94,0.55,Sound · voz sintética,provisional
+l13,ene,public/discover/l1.mp3,1.64,0.62,Sound · voz sintética,provisional
+l14,eñe,public/discover/l1.mp3,2.41,0.62,Sound · voz sintética,provisional
+l15,o,public/discover/l1.mp3,3.18,0.48,Sound · voz sintética,provisional
+l16,pe,public/discover/l1.mp3,3.81,0.46,Sound · voz sintética,provisional
+l17,cu,public/discover/l1.mp3,4.42,0.5,Sound · voz sintética,provisional
+l18,erre,public/discover/l1.mp3,5.07,0.64,Sound · voz sintética,provisional
+l19,ese,public/discover/l1.mp3,5.86,0.7,Sound · voz sintética,provisional
+l20,te,public/discover/l1.mp3,6.71,0.45,Sound · voz sintética,provisional
+l21,u,public/discover/l1.mp3,7.31,0.47,Sound · voz sintética,provisional
+l22,uve,public/discover/l2.mp3,0.2,0.61,Sound · voz sintética,provisional
+l23,uve doble,public/discover/l2.mp3,0.96,0.99,Sound · voz sintética,provisional
+l24,equis,public/discover/l2.mp3,2.1,0.69,Sound · voz sintética,provisional
+l25,ye,public/discover/l2.mp3,2.94,0.49,Sound · voz sintética,provisional
+l26,zeta,public/discover/l2.mp3,3.58,0.66,Sound · voz sintética,provisional
+n0,cero,public/discover/n0.mp3,0.2,0.5,Sound · voz sintética,provisional
+n1,uno,public/discover/n0.mp3,0.85,0.47,Sound · voz sintética,provisional
+n2,dos,public/discover/n0.mp3,1.47,0.56,Sound · voz sintética,provisional
+n3,tres,public/discover/n0.mp3,2.18,0.49,Sound · voz sintética,provisional
+n4,cuatro,public/discover/n0.mp3,2.82,0.7,Sound · voz sintética,provisional
+n5,cinco,public/discover/n0.mp3,3.67,0.59,Sound · voz sintética,provisional
+n6,seis,public/discover/n0.mp3,4.41,0.64,Sound · voz sintética,provisional
+n7,siete,public/discover/n0.mp3,5.2,0.83,Sound · voz sintética,provisional
+n8,ocho,public/discover/n0.mp3,6.18,0.63,Sound · voz sintética,provisional
+n9,nueve,public/discover/n0.mp3,6.96,0.66,Sound · voz sintética,provisional
+zero,Cero. No hay manzanas,public/discover/n0.mp3,7.77,2.26,Sound · voz sintética,provisional
+f0,cuadrado,public/discover/f0.mp3,0.2,0.78,Sound · voz sintética,provisional
+f1,círculo,public/discover/f0.mp3,1.13,0.78,Sound · voz sintética,provisional
+f2,estrella,public/discover/f0.mp3,2.06,0.88,Sound · voz sintética,provisional
+f3,corazón,public/discover/f0.mp3,3.09,0.8,Sound · voz sintética,provisional
+f4,triángulo,public/discover/f0.mp3,4.04,0.85,Sound · voz sintética,provisional
+f5,rombo,public/discover/f0.mp3,5.04,0.8,Sound · voz sintética,provisional
+c0,naranja,public/discover/c0.mp3,0.2,0.87,Sound · voz sintética,provisional
+c1,magenta,public/discover/c0.mp3,1.22,0.96,Sound · voz sintética,provisional
+c2,verde,public/discover/c0.mp3,2.33,0.68,Sound · voz sintética,provisional
+c3,azul,public/discover/c0.mp3,3.16,0.71,Sound · voz sintética,provisional
+c4,lila,public/discover/c0.mp3,4.02,0.68,Sound · voz sintética,provisional
+c5,rosa claro,public/discover/c0.mp3,4.85,1.15,Sound · voz sintética,provisional
+c6,rojo,public/discover/c0.mp3,6.15,0.71,Sound · voz sintética,provisional
+c7,amarillo,public/discover/c0.mp3,7.01,0.93,Sound · voz sintética,provisional
+p0,a de avión,public/discover/p0.mp3,0.2,1.42,Sound · voz sintética,provisional
+p1,be de barco,public/discover/p0.mp3,1.77,1.48,Sound · voz sintética,provisional
+p2,ce de coche,public/discover/p0.mp3,3.4,1.55,Sound · voz sintética,provisional
+p3,de de dinosaurio,public/discover/p0.mp3,5.1,1.79,Sound · voz sintética,provisional
+p4,e de elefante,public/discover/p0.mp3,7.04,1.61,Sound · voz sintética,provisional
+p5,efe de flor,public/discover/p0.mp3,8.8,1.5,Sound · voz sintética,provisional
+p6,ge de gato,public/discover/p1.mp3,0.2,1.39,Sound · voz sintética,provisional
+p7,hache de helicóptero,public/discover/p1.mp3,1.74,1.93,Sound · voz sintética,provisional
+p8,i de isla,public/discover/p1.mp3,3.82,1.52,Sound · voz sintética,provisional
+p9,jota de jirafa,public/discover/p1.mp3,5.49,1.67,Sound · voz sintética,provisional
+p10,ka de koala,public/discover/p1.mp3,7.31,1.43,Sound · voz sintética,provisional
+p11,ele de locomotora,public/discover/p1.mp3,8.89,1.83,Sound · voz sintética,provisional
+p12,eme de mono,public/discover/p2.mp3,0.2,1.55,Sound · voz sintética,provisional
+p13,ene de nube,public/discover/p2.mp3,1.9,1.66,Sound · voz sintética,provisional
+p14,eñe de ñu,public/discover/p2.mp3,3.71,1.52,Sound · voz sintética,provisional
+p15,o de oveja,public/discover/p2.mp3,5.38,1.61,Sound · voz sintética,provisional
+p16,pe de pez,public/discover/p2.mp3,7.14,1.28,Sound · voz sintética,provisional
+p17,cu de queso,public/discover/p2.mp3,8.57,1.6,Sound · voz sintética,provisional
+p18,erre de rana,public/discover/p3.mp3,0.2,1.62,Sound · voz sintética,provisional
+p19,ese de sol,public/discover/p3.mp3,1.97,1.69,Sound · voz sintética,provisional
+p20,te de tractor,public/discover/p3.mp3,3.81,1.62,Sound · voz sintética,provisional
+p21,u de uvas,public/discover/p3.mp3,5.58,1.6,Sound · voz sintética,provisional
+p22,uve de vaca,public/discover/p3.mp3,7.33,1.59,Sound · voz sintética,provisional
+p23,uve doble de wok,public/discover/p3.mp3,9.07,1.82,Sound · voz sintética,provisional
+p24,equis de xilófono,public/discover/p4.mp3,0.2,1.9,Sound · voz sintética,provisional
+p25,ye de yoyó,public/discover/p4.mp3,2.25,1.53,Sound · voz sintética,provisional
+p26,zeta de zanahoria,public/discover/p4.mp3,3.93,1.68,Sound · voz sintética,provisional
+s00,cuadrado naranja,public/discover/s0.mp3,0.2,1.86,Sound · voz sintética,provisional
+s01,cuadrado magenta,public/discover/s0.mp3,2.21,1.86,Sound · voz sintética,provisional
+s02,cuadrado verde,public/discover/s0.mp3,4.22,1.93,Sound · voz sintética,provisional
+s03,cuadrado azul,public/discover/s0.mp3,6.3,1.93,Sound · voz sintética,provisional
+s04,cuadrado lila,public/discover/s0.mp3,8.38,1.91,Sound · voz sintética,provisional
+s05,cuadrado rosa claro,public/discover/s0.mp3,10.44,1.94,Sound · voz sintética,provisional
+s06,cuadrado rojo,public/discover/s0.mp3,12.53,1.91,Sound · voz sintética,provisional
+s07,cuadrado amarillo,public/discover/s0.mp3,14.59,1.84,Sound · voz sintética,provisional
+s10,círculo naranja,public/discover/s1.mp3,0.2,1.9,Sound · voz sintética,provisional
+s11,círculo magenta,public/discover/s1.mp3,2.25,1.89,Sound · voz sintética,provisional
+s12,círculo verde,public/discover/s1.mp3,4.29,1.85,Sound · voz sintética,provisional
+s13,círculo azul,public/discover/s1.mp3,6.29,1.86,Sound · voz sintética,provisional
+s14,círculo lila,public/discover/s1.mp3,8.3,1.88,Sound · voz sintética,provisional
+s15,círculo rosa claro,public/discover/s1.mp3,10.33,1.95,Sound · voz sintética,provisional
+s16,círculo rojo,public/discover/s1.mp3,12.43,1.91,Sound · voz sintética,provisional
+s17,círculo amarillo,public/discover/s1.mp3,14.49,1.87,Sound · voz sintética,provisional
+s20,estrella naranja,public/discover/s2.mp3,0.2,1.96,Sound · voz sintética,provisional
+s21,estrella magenta,public/discover/s2.mp3,2.31,2.0,Sound · voz sintética,provisional
+s22,estrella verde,public/discover/s2.mp3,4.46,1.98,Sound · voz sintética,provisional
+s23,estrella azul,public/discover/s2.mp3,6.59,1.99,Sound · voz sintética,provisional
+s24,estrella lila,public/discover/s2.mp3,8.73,1.91,Sound · voz sintética,provisional
+s25,estrella rosa claro,public/discover/s2.mp3,10.79,2.05,Sound · voz sintética,provisional
+s26,estrella roja,public/discover/s2.mp3,12.99,1.93,Sound · voz sintética,provisional
+s27,estrella amarilla,public/discover/s2.mp3,15.07,1.96,Sound · voz sintética,provisional
+s30,corazón naranja,public/discover/s3.mp3,0.2,1.9,Sound · voz sintética,provisional
+s31,corazón magenta,public/discover/s3.mp3,2.25,2.01,Sound · voz sintética,provisional
+s32,corazón verde,public/discover/s3.mp3,4.41,1.91,Sound · voz sintética,provisional
+s33,corazón azul,public/discover/s3.mp3,6.47,1.93,Sound · voz sintética,provisional
+s34,corazón lila,public/discover/s3.mp3,8.55,1.93,Sound · voz sintética,provisional
+s35,corazón rosa claro,public/discover/s3.mp3,10.63,1.96,Sound · voz sintética,provisional
+s36,corazón rojo,public/discover/s3.mp3,12.74,1.95,Sound · voz sintética,provisional
+s37,corazón amarillo,public/discover/s3.mp3,14.84,1.99,Sound · voz sintética,provisional
+s40,triángulo naranja,public/discover/s4.mp3,0.2,1.95,Sound · voz sintética,provisional
+s41,triángulo magenta,public/discover/s4.mp3,2.3,2.03,Sound · voz sintética,provisional
+s42,triángulo verde,public/discover/s4.mp3,4.48,1.95,Sound · voz sintética,provisional
+s43,triángulo azul,public/discover/s4.mp3,6.58,2.0,Sound · voz sintética,provisional
+s44,triángulo lila,public/discover/s4.mp3,8.73,1.95,Sound · voz sintética,provisional
+s45,triángulo rosa claro,public/discover/s4.mp3,10.83,1.99,Sound · voz sintética,provisional
+s46,triángulo rojo,public/discover/s4.mp3,12.97,1.98,Sound · voz sintética,provisional
+s47,triángulo amarillo,public/discover/s4.mp3,15.1,1.98,Sound · voz sintética,provisional
+s50,rombo naranja,public/discover/s5.mp3,0.2,2.0,Sound · voz sintética,provisional
+s51,rombo magenta,public/discover/s5.mp3,2.35,1.99,Sound · voz sintética,provisional
+s52,rombo verde,public/discover/s5.mp3,4.49,2.04,Sound · voz sintética,provisional
+s53,rombo azul,public/discover/s5.mp3,6.68,1.99,Sound · voz sintética,provisional
+s54,rombo lila,public/discover/s5.mp3,8.82,1.92,Sound · voz sintética,provisional
+s55,rombo rosa claro,public/discover/s5.mp3,10.89,2.03,Sound · voz sintética,provisional
+s56,rombo rojo,public/discover/s5.mp3,13.07,1.94,Sound · voz sintética,provisional
+s57,rombo amarillo,public/discover/s5.mp3,16.49,1.92,Sound · voz sintética,provisional
+cat,cat,public/discover/cat.mp3,0,1.9,Sound · efecto original,integrado
+cow,cow,public/discover/cow.mp3,0,1.9,Sound · efecto original,integrado
+sheep,sheep,public/discover/sheep.mp3,0,1.9,Sound · efecto original,integrado
+elephant,elephant,public/discover/elephant.mp3,0,1.9,Sound · efecto original,integrado
+bubbles,bubbles,public/discover/bubbles.mp3,0,1.9,Sound · efecto original,integrado
+flight,flight,public/discover/flight.mp3,0,1.9,Sound · efecto original,integrado
+frog,frog,public/discover/frog.mp3,0,1.9,Sound · efecto original,integrado
+car,car,public/sfx/car.mp3,0,1.9,Pequejuegos · Sound,reutilizado
+train,train,public/sfx/train.mp3,0,1.9,Pequejuegos · Sound,reutilizado
+tractor,tractor,public/sfx/tractor.mp3,0,1.9,Pequejuegos · Sound,reutilizado
+forest,forest,public/sfx/forest.mp3,0,1.9,Pequejuegos · Sound,reutilizado
+rain,rain,public/sfx/rain.mp3,0,1.9,Pequejuegos · Sound,reutilizado
+plane,a de avión,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+boat,be de barco,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+car,ce de coche,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+trex,de de dinosaurio,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+animal-elefante,e de elefante,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+flower,efe de flor,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+cat,ge de gato,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+helicopter,hache de helicóptero,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+island,i de isla,public/scenes.js,0,2.4,Pequejuegos · dibujo propio,nuevo
+animal-jirafa,jota de jirafa,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+koala,ka de koala,public/scenes.js,0,2.4,Pequejuegos · dibujo propio,nuevo
+locomotive,ele de locomotora,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+animal-mono,eme de mono,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+cloud,ene de nube,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+gnu,eñe de ñu,public/scenes.js,0,2.4,Pequejuegos · dibujo propio,nuevo
+animal-oveja,o de oveja,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+fish,pe de pez,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+cheese,cu de queso,public/scenes.js,0,2.4,Pequejuegos · dibujo propio,nuevo
+animal-rana,erre de rana,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+sun,ese de sol,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+tractor,te de tractor,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+grapes,u de uvas,public/scenes.js,0,2.4,Pequejuegos · dibujo propio,nuevo
+animal-vaca,uve de vaca,public/drawings.js + public/play.js,0,2.4,Pequejuegos · dibujo propio,reutilizado
+wok,uve doble de wok,public/scenes.js,0,2.4,Pequejuegos · dibujo propio,nuevo
+xylo,equis de xilófono,public/scenes.js,0,2.4,Pequejuegos · dibujo propio,nuevo
+yoyo,ye de yoyó,public/scenes.js,0,2.4,Pequejuegos · dibujo propio,nuevo
+carrot,zeta de zanahoria,public/scenes.js,0,2.4,Pequejuegos · dibujo propio,nuevo

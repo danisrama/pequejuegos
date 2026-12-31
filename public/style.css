@@ -477,3 +477,101 @@ body:not([data-page=menu]) .meadow { height: 14%; }
   .wish.remind,.eating .bite,.eating:after {animation:none}
 }
 
+
+/* Discovery games */
+.match {position:relative}
+#matchTarget,.match-option {position:relative;touch-action:manipulation}
+.match [data-symbol="Ñ"] .match-letter {font-size:calc(var(--tile)*.56);padding-top:.1em}
+.match [data-symbol^="5"] svg,.kite .actor>svg {transform:scaleX(.72)}
+#matchOptions {grid-template-columns:repeat(var(--cols,4),var(--option))}
+#matchOptions[data-size="2"] {--cols:2}
+#matchOptions[data-size="3"] {--cols:3}
+.match-option.flying {position:fixed;z-index:6;pointer-events:none;transition:transform .32s ease;--tile:var(--option);overflow:hidden}
+.fitted button:not(.good),.assist button:not([data-right]) {opacity:.38}
+.hint {animation:discoveryHint .7s ease}
+.soft-miss {animation:softMiss .18s ease}
+@keyframes softMiss {50%{transform:scale(.94)}}
+@keyframes discoveryHint {20%,75%{box-shadow:0 0 0 6px #693ec2,0 0 0 11px #fff;transform:scale(1.025)}}
+.match.discovered {
+  display:grid;grid-template-columns:var(--target) minmax(0,1fr) var(--go);
+  grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"model stage go" "name name name";
+  --target:min(24vw,calc(var(--play-h)*.51),280px);--go:clamp(64px,9vmin,92px);
+  align-items:center;justify-items:center;max-width:1160px;margin:auto;
+  padding:var(--gap) 0;
+}
+.discovered #matchTarget {grid-area:model}
+.discovered .message {grid-area:name;background:#fff;border-radius:2em;padding:.35em 1em;color:var(--ink);box-shadow:var(--shadow)}
+.discover-next {grid-area:go;width:var(--go);height:var(--go);background:#6745cb;color:white;border-radius:50%;box-shadow:0 5px #412d91}
+.discover-stage {grid-area:stage;width:100%;height:100%;min-height:0;position:relative;display:grid;place-items:center;
+  background:linear-gradient(#fffdf6,#fff);border:5px solid white;border-radius:5vmin;box-shadow:var(--shadow);overflow:hidden}
+.theatre {position:absolute;inset:0;width:100%;height:100%;background:transparent}
+.actor {display:flex;align-items:center;justify-content:center;width:78%;height:78%;z-index:1}
+.actor canvas,.actor>svg {height:100%;width:100%;max-height:100%;object-fit:contain;pointer-events:none}
+.echo {position:absolute;right:3%;bottom:4%;display:grid;place-items:center;width:clamp(32px,6vmin,52px);height:clamp(32px,6vmin,52px);border-radius:50%;background:#efeaff;color:#694cc9;z-index:2}
+.discover-stage.count {display:grid;grid-template:repeat(2,1fr)/repeat(5,1fr);height: min(100%,36vw);align-self:center;isolation:isolate}
+.count-tray {position:absolute;inset:0;display:grid;width:100%;height:100%;grid-template:repeat(2,1fr)/repeat(5,1fr);background:#fff5da;place-items:center}
+.count-tray span {width:86%;height:66%;border-radius:50%;background:#f4dfb6;box-shadow:inset 0 4px #85573110}
+.count-apple {width:100%;height:100%;position:relative;visibility:hidden;background:none;z-index:1}
+.count-apple.visible {visibility:visible}
+.count-apple svg {position:absolute;width:135%;height:100%;max-height:100%;pointer-events:none}
+.jump {animation:hop .46s ease}
+.glow,.shine {animation:edgeLight .42s ease}
+@keyframes edgeLight {50%{box-shadow:inset 0 0 0 8px #fbc14a}}
+@media(max-aspect-ratio:9/10){
+  #matchOptions[data-size] {--cols:2}
+  #matchOptions[data-size="3"] button:last-child {grid-column:span 2;justify-self:center}
+  .match.discovered {grid-template-columns:minmax(0,1fr) var(--go);grid-template-rows:var(--target) minmax(0,1fr) auto;
+    grid-template-areas:"model model" "stage stage" "name go";--target:min(45vw,calc(var(--play-h)*.31));padding:0}
+  .discovered .message {justify-self:start;font-size:clamp(16px,5vw,28px);padding:.5em .7em}
+  .discover-stage.count {height:min(100%,60vw)}
+}
+@media(min-aspect-ratio:9/10) and (max-aspect-ratio:11/10){
+ .match {--option:min(20vw,calc(var(--play-h)*.27))}
+}
+@media(max-height:490px) and (orientation:landscape){
+ .match.discovered {padding:0}
+ .discovered .message {font-size:18px}
+}
+.actor.act {animation:hop var(--act) ease-in-out}
+.plane .act,.helicopter .act {animation-name:flyBy}
+.boat .act,.fish .act,.car .act,.tractor .act,.locomotive .act,.circle .act {animation-name:travel}
+.circle .act {animation-name:roll}
+.star .act,.flower .act,.sun .act {animation-name:turnStar}
+.heart .act {animation-name:beat}
+.square .act,.triangle .act,.carrot .act {animation-name:land}
+.kite .act,.animal-mono .act,.animal-jirafa .act,.gnu .act,.koala .act {animation-name:swing}
+.yoyo .act {animation-name:bob}
+.act .detail,.act .berry {transform-box:fill-box;transform-origin:center;animation:hop .65s ease 2}
+.act .berry {animation:grow .32s backwards;animation-delay:calc(.085s * var(--i))}
+.again .act {animation-direction:reverse}
+.again .act .berry {animation:none}
+.again.grapes .act {animation-name:swing}
+.kite .theatre:before {content:'';position:absolute;top:76%;height:20%;width:10%;border:4px solid #6d64ad;border-top:0;border-left:0;border-radius:0 0 100%}
+.triangle .theatre:before {content:'';position:absolute;bottom:2%;height:20%;width:38%;background:#ffe5a7;border:5px solid #473b62;border-radius:8px}
+.square .theatre:before {content:'';position:absolute;bottom:10%;width:55%;height:6%;border-radius:100%;background:#dfe3ef}
+@keyframes hop {25%,65%{transform:translateY(-10%) rotate(-3deg)}45%,85%{transform:translateY(3%) scaleY(.95)}}
+@keyframes flyBy {0%{transform:translate(-14%,12%) scale(.8)}55%{transform:translate(8%,-10%) rotate(-9deg)}}
+@keyframes travel {10%{transform:translateX(-11%)}65%{transform:translateX(12%) rotate(2deg)}}
+@keyframes roll {0%{transform:translateX(-15%) rotate(-120deg)}70%{transform:translateX(12%) rotate(40deg)}}
+@keyframes turnStar {50%{transform:rotate(36deg) scale(1.08)}}
+@keyframes beat {15%,42%{transform:scale(1.13)}29%,58%{transform:scale(.96)}}
+@keyframes land {0%{transform:translateY(-20%) scale(.78)}35%{transform:translateY(3%) scaleY(.9)}47%{transform:translateY(-6%)}}
+@keyframes swing {25%{transform:rotate(-10deg)}70%{transform:rotate(10deg)}}
+@keyframes bob {0%,75%{transform:translateY(-18%) scale(.74)}35%{transform:translateY(14%)}}
+@keyframes grow {from{transform:scale(0)}}
+@media(prefers-reduced-motion:reduce){
+ .match * {animation:none!important;transition:none!important}
+ .match .hint {outline:5px solid #694cc9}
+ .match .fitted button {transform:none}
+}
+.actor {position:relative}
+.overprint,.overprint svg {width:100%;height:100%;max-height:100%;position:absolute;inset:0;pointer-events:none}
+.spray,.spark,.nibble {opacity:0}
+.act .spray {animation:spray 1.1s calc(.12s * var(--i)) ease-out both}
+.cloud .act .spray {animation-name:fallDrop}
+.act .spark {animation:spark .72s calc(.25s * var(--i)) ease both}
+.act .nibble {animation:nibble 1.45s ease both}
+@keyframes spray {0%{opacity:0}20%{opacity:1}100%{opacity:0;transform:translate(-14px,-42px)}}
+@keyframes fallDrop {20%{opacity:1}100%{opacity:0;transform:translateY(38px)}}
+@keyframes spark {0%,100%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.35)}}
+@keyframes nibble {25%,60%{opacity:1}100%{opacity:0;transform:translateY(6px)}}
