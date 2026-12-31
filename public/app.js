@@ -10,7 +10,6 @@
     ['Naranja','#ff963c'],['Magenta','#ec509f'],['Verde','#42c990'],['Azul','#47a8fa'],
     ['Lila','#aa83fa'],['Rosa claro','#ffbfd2'],['Rojo','#fc504e'],['Amarillo','#ffd33f']
   ];
-  const sample = list=>list[Math.floor(Math.random()*list.length)];
   function shuffled(list) {
     const copy=list.slice();
     for(let i=copy.length-1;i>0;i--){
@@ -36,12 +35,12 @@
   byId('reset').innerHTML=art.icon('reset');
   byId('done').insertAdjacentHTML('afterbegin',art.icon('piece'));
   byId('celebrate').insertAdjacentHTML('afterbegin',art.icon('next'));
-  let timer=0, galleryMode='draw', subject, fromPaper=false;
+  let galleryMode='draw', subject, fromPaper=false;
   function show(screen,label,goBack,backLabel='Inicio') {
     stopDrawing();
     cancelDrag();
     stopPuzzleMotion();
-    clearTimeout(timer);
+    discovery.stop();
     window.wash.stop();
     window.playroom.stop();
     [menu,gallery,match,studio,byId('washScreen'),byId('feedScreen'),byId('musicScreen')].forEach(el=>el.classList.toggle('active',el===screen));
@@ -101,71 +100,10 @@
     };
   });
 
-  // Match shapes or symbols. After two runs of five, mix both colour and shape.
-  const activities={
-    forms:{title:'Formas',prompt:'¿Cuál es igual?'},
-    vowels:{title:'Vocales',symbols:'AEIOU',prompt:'Busca la misma vocal',label:'Letra '},
-    alphabet:{title:'Abecedario',symbols:'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',prompt:'Busca la misma letra',label:'Letra '},
-    numbers:{title:'Números',symbols:'0123456789',prompt:'Busca el mismo número',label:'Número '}
-  };
-  const target=byId('matchTarget'), options=byId('matchOptions'), msg=byId('matchMessage');
-  let activity, streak, level, locked, last;
-  function startActivity(name) {
-    activity=activities[name];
-    streak=level=0;
-    last='';
-    match.dataset.activity=name;
-    show(match,activity.title,home);
-    round();
-  }
-  function formChoices() {
-    const shapes=art.forms.map((_,i)=>i), colors=palette.map((_,i)=>i);
-    let f,c;
-    do { f=sample(shapes); c=sample(colors); } while (last===f+'-'+c);
-    last=f+'-'+c;
-    const fs=shuffled(shapes.filter(i=>i!==f)), cs=shuffled(colors.filter(i=>i!==c));
-    const wrong=[
-      [[fs[0],c],[fs[1],c],[fs[2],c]],
-      [[f,cs[0]],[f,cs[1]],[f,cs[2]]],
-      [[f,cs[0]],[fs[0],c],[fs[1],cs[1]]]
-    ];
-    return [[f,c]].concat(wrong[level]).map(([i,k])=>({
-      html:art.form(i,palette[k][1]), label:art.forms[i][0]+', '+palette[k][0]
-    }));
-  }
-  function symbolChoices() {
-    const symbols=activity.symbols.split('');
-    last=sample(symbols.filter(item=>item!==last));
-    return [last].concat(shuffled(symbols.filter(s=>s!==last)).slice(0,3)).map(s=>({
-      html:'<span class="match-letter">'+s+'</span>',label:activity.label+s
-    }));
-  }
-  function round() {
-    locked=false;
-    const choices=activity.symbols ? symbolChoices() : formChoices();
-    const correct=choices[0];
-    target.innerHTML=correct.html;
-    target.setAttribute('aria-label',correct.label);
-    options.textContent='';
-    msg.textContent=activity.prompt;
-    shuffled(choices).forEach(item=>{
-      const b=button('match-option',item.label);
-      b.innerHTML=item.html;
-      b.onclick=()=>{
-        if(locked) return;
-        if(item!==correct){
-          streak=0; msg.textContent='¡Prueba otra vez!';
-          retry(b); return;
-        }
-        locked=true;
-        b.classList.add('good');
-        msg.textContent='¡Muy bien!';
-        sounds.correct();
-        if(++streak===5){ level=Math.min(level+1,2); streak=0; }
-        timer=setTimeout(round,950);
-      };
-      options.appendChild(b);
-    });
+  const discovery=window.createDiscovery(match,palette);
+  function startActivity(name){
+    show(match,window.discoveryData.modes[name][0],home);
+    discovery.start(name);
   }
   function retry(b) {
     sounds.wrongAnswer();
@@ -436,7 +374,7 @@
     if(e.target.closest('.round,.game,.picture,.color,#done,#celebrate') && !e.target.closest('#soundToggle')){
       sounds.tap();
     }else if(!e.target.closest('button,canvas') &&
-      (match.classList.contains('active') || studio.classList.contains('active'))){
+      studio.classList.contains('active')){
       sounds.backgroundError();
     }
   },true);

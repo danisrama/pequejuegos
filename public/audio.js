@@ -85,7 +85,7 @@
       }
     });
   }
-  function source(buffer,level,speed,delay=0,loop=false) {
+  function source(buffer,level,speed,delay=0,loop=false,offset=0,duration) {
     const a=context, node=a.createBufferSource(), gain=a.createGain();
     node.buffer=buffer; node.loop=loop;
     node.playbackRate.value=speed;
@@ -96,7 +96,8 @@
       active.delete(node);
       node.disconnect(); gain.disconnect();
     };
-    node.start(a.currentTime+delay,loop ? Math.random()*buffer.duration : 0);
+    if(duration!==undefined)node.start(a.currentTime+delay,offset,duration);
+    else node.start(a.currentTime+delay,loop ? Math.random()*buffer.duration : 0);
     return {node,gain:gain.gain};
   }
   function strike(voice,hz,level,delay=0,variation=.009) {
@@ -320,7 +321,68 @@
       };
     });
   }
+  // Short indexed recordings share small MP3 banks. Limit decoded memory on older tablets.
+  const recordings=new Map(), playing=new Set();
+  let sceneGeneration=0, voiceGeneration=0;
+  function recording(id){
+    if(window.voiceBank[id])return window.voiceBank[id];
+    return [id,0,1.9];
+  }
+  function loadClip(id,a){
+    const [file]=recording(id);
+    if(recordings.has(file)){
+      const item=recordings.get(file);
+      recordings.delete(file);recordings.set(file,item);return item;
+    }
+    const url=file.startsWith('/')?file:'/discover/'+file+'.mp3';
+    const item=fetch(url).then(r=>{
+      if(!r.ok)throw Error('HTTP '+r.status);
+      return r.arrayBuffer();
+    }).then(data=>new Promise((resolve,reject)=>a.decodeAudioData(data,resolve,reject)))
+      .catch(error=>{recordings.delete(file);warnOnce(file,error);return null;});
+    recordings.set(file,item);
+    if(recordings.size>5)recordings.delete(recordings.keys().next().value);
+    return item;
+  }
+  function warm(ids){play(a=>ids.filter(Boolean).forEach(id=>loadClip(id,a)));}
+  function stopScene(voiceOnly=false){
+    voiceGeneration++;
+    if(!voiceOnly)sceneGeneration++;
+    for(const entry of playing){
+      if(voiceOnly&&!entry.voice)continue;
+      const t=entry.node.context.currentTime;
+      entry.gain.cancelScheduledValues(t);
+      entry.gain.setTargetAtTime(0,t,.006);
+      entry.node.stop(t+.03);playing.delete(entry);
+    }
+  }
+  function track(entry,voice){
+    entry.voice=voice;playing.add(entry);
+    const cleanup=entry.node.onended;
+    entry.node.onended=()=>{playing.delete(entry);cleanup();};
+    return entry;
+  }
+  function clip(id,voice=true,speed=1,level=voice ? .82 : .22){
+    if(!id)return;
+    if(voice)stopScene(true);
+    const generation=sceneGeneration,v=voiceGeneration,stamp=epoch,at=Date.now();
+    play(a=>loadClip(id,a).then(buffer=>{
+      if(!buffer||generation!==sceneGeneration||(voice&&v!==voiceGeneration)||stamp!==epoch||
+        !enabled||document.hidden||context!==a||a.state!=='running'||Date.now()-at>320)return;
+      const [,start,length]=recording(id);
+      const entry=track(source(buffer,level,speed,0,false,start,Math.min(length,buffer.duration-start)),voice);
+      if(!voice){
+        const end=a.currentTime+Math.min(length,buffer.duration-start)/speed;
+        entry.gain.setValueAtTime(level,end-.16);
+        entry.gain.linearRampToValueAtTime(0,end);
+      }
+    }).catch(e=>warnOnce(id,e)));
+  }
+  function accent(hz,voice='wood',level=.10){
+    play(()=>track(source(hit(voice,hz),level,1),false));
+  }
   function silence() {
+    stopScene();
     stopPuzzle();
     ++epoch;
     stopScrape();
@@ -356,7 +418,7 @@
   window.addEventListener('pageshow',recover);
   window.addEventListener('focus',recover);
   window.pequejuegosSounds={
-    preparePuzzle,puzzleSound,stopPuzzle,
+    warm,clip,accent,stopScene,preparePuzzle,puzzleSound,stopPuzzle,
     instrument,animal,chew,wash,tap,pickup,snap,correct,finish,wrongAnswer:()=>miss(true),backgroundError:()=>miss(false),
     startScrape,moveScrape,stopScrape,setEnabled,isEnabled:()=>enabled
   };
