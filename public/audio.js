@@ -269,16 +269,16 @@
     gain.setTargetAtTime(0,t,.014);
     node.stop(t+.075);
   }
-  // Decode just the selected vehicle while its four pieces are being placed.
-  const engines={
+  // Decode just the selected puzzle sound while its four pieces are being placed.
+  const puzzleEffects={
     car:['car',1], police:['car',1.06], patrol:['patrol',1], ambulance:['car',.96],
     tractor:['tractor',1], roller:['tractor',.96], excavator:['tractor',1.04],
-    locomotive:['train',1]
+    locomotive:['train',1], cloud:['rain',1], mountain:['forest',1]
   };
   let puzzleVoice=null, puzzleToken=0;
   function preparePuzzle(id){
-    if(!engines[id])return;
-    const [name]=engines[id];
+    if(!puzzleEffects[id])return;
+    const [name]=puzzleEffects[id];
     play(a=>{
       const cache=samples, key='sfx-'+name;
       if(cache.has(key))return;
@@ -303,7 +303,7 @@
   function puzzleSound(id,replay=false){
     stopPuzzle();
     const token=puzzleToken;
-    const [name,speed]=engines[id]||[];
+    const [name,speed]=puzzleEffects[id]||[];
     const buffer=name && samples && samples.get('sfx-'+name);
     if(!buffer){
       if(replay)tap();else finish();

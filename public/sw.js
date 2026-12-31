@@ -1,7 +1,8 @@
 const PREFIX='pequejuegos-shell-';
-const CACHE_NAME=PREFIX+'v26';
+const CACHE_NAME=PREFIX+'v27';
 const APP_SHELL=[
-  '/', '/style.css?v=19', '/app.js?v=19', '/puzzle-motion.js?v=1', '/art.js', '/drawings.js?v=23', '/audio.js?v=21', '/pager.js', '/wash.js?v=20', '/animals.js?v=19', '/play.js?v=20',
+  '/', '/style.css?v=19', '/app.js?v=19', '/puzzle-motion.js?v=1', '/art.js', '/drawings.js?v=23', '/audio.js?v=22', '/pager.js', '/wash.js?v=20', '/animals.js?v=19', '/play.js?v=20',
+  '/sfx/rain.mp3', '/sfx/forest.mp3',
   '/sfx/car.mp3', '/sfx/patrol.mp3', '/sfx/tractor.mp3', '/sfx/train.mp3',
   '/fonts/nunito.woff2', '/manifest.webmanifest', '/favicon.ico', '/apple-touch-icon.png',
   '/icons/sol-32.png', '/icons/sol-152.png', '/icons/sol-167.png',
