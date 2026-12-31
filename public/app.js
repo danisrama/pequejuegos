@@ -296,12 +296,14 @@
   const board=byId('board'),tray=byId('tray'),message=byId('message'),next=byId('celebrate');
   let selected=null, drag=null, placed=0, puzzleSource=null, motion=null;
   function stopPuzzleMotion(){
+    sounds.stopPuzzle();
     if(motion){motion.stop();motion=null;}
   }
   function startPuzzle(useDrawing) {
     fromPaper=useDrawing;
     show(studio,subject[1],useDrawing ? paintView : choose,useDrawing ? 'Volver a pintar' : 'Puzles');
     painting.hidden=true; puzzle.hidden=false;
+    sounds.preparePuzzle(subject[0]);
     puzzle.classList.remove('solved');
     board.textContent=tray.textContent='';
     selected=null; placed=0;
@@ -400,7 +402,7 @@
       message.textContent='¡Bien! Sigue así';
       return;
     }
-    sounds.finish();
+    sounds.puzzleSound(subject[0]);
     message.textContent='¡Lo has conseguido!';
     puzzle.classList.add('solved');
     // Replace the four tiles with one seamless, replayable picture.
@@ -420,7 +422,7 @@
     board.textContent='';
     board.appendChild(replay);
     motion=window.puzzleMotion.create(image,subject[0],puzzleSource,fromPaper);
-    replay.onclick=()=>{if(motion){sounds.tap();motion.play();}};
+    replay.onclick=()=>{if(motion){sounds.puzzleSound(subject[0],true);motion.play();}};
     motion.play();
     next.hidden=false;
     next.innerHTML=art.icon(fromPaper?'back':'next')+(fromPaper?'Seguir pintando':'Otro puzle');
@@ -438,7 +440,7 @@
       sounds.backgroundError();
     }
   },true);
-  function interrupt() { stopDrawing(); cancelDrag(); if(motion)motion.stop(); }
+  function interrupt() { stopDrawing(); cancelDrag(); sounds.stopPuzzle(); if(motion)motion.stop(); }
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) interrupt(); });
   window.addEventListener('pagehide',interrupt);
   window.addEventListener('blur',interrupt);
