@@ -293,15 +293,25 @@ body:not([data-page=menu]) .meadow { height: 14%; }
 .target:disabled { cursor: default; }
 #celebrate { padding: .68em 1.3em; }
 #puzzle.solved #tray { display: none; }
-#puzzle.solved #board { animation: pop .46s ease; }
+#puzzle.solved {
+  --table: min(var(--play-w), calc((var(--play-h) - 2 * var(--gap) - clamp(75px, 13vmin, 115px)) * 4 / 3), 710px);
+}
+.puzzle-replay { grid-area: 1 / 1 / -1 / -1; width: 100%; height: 100%; position: relative; overflow: hidden; }
+.puzzle-replay:not(:disabled):active { transform: none; }
+.puzzle-replay:focus-visible { outline-offset: -5px; }
+.puzzle-replay:disabled { cursor: default; }
+.puzzle-replay-icon {
+  position: absolute; right: 3%; bottom: 4%; display: grid; place-items: center;
+  width: clamp(32px,6vmin,54px); height: clamp(32px,6vmin,54px);
+  border-radius: 50%; color: #6248c9; background: #f0eafe; box-shadow: 0 2px 0 #6248c933;
+}
+.puzzle-replay-icon .symbol { width: 65%; height: 65%; }
 @keyframes pop { 45% { transform: scale(1.05) rotate(-2deg); } }
 @media (orientation: portrait) {
   #puzzle { --table: min(var(--play-w), calc((var(--play-h) - 2 * var(--gap) - 50px) / 1.5), 575px); }
   #tables { flex-direction: column; }
 }
-@media (orientation: landscape) and (max-height: 650px) {
-  #puzzle.solved { --table: min(var(--play-w), calc((var(--play-h) - 103px) * 4 / 3)); }
-}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -466,3 +476,4 @@ body:not([data-page=menu]) .meadow { height: 14%; }
 @media (prefers-reduced-motion:reduce){
   .wish.remind,.eating .bite,.eating:after {animation:none}
 }
+
