@@ -1,4 +1,4 @@
-/* Short, locally synthesized sounds. No downloads, autoplay or microphone. */
+/* Local synthesis and bundled puzzle effects. No autoplay or microphone. */
 (function installSounds(window,document,navigator) {
   'use strict';
   const key='pequejuegos.sound.enabled', toggle=document.getElementById('soundToggle');
@@ -269,7 +269,59 @@
     gain.setTargetAtTime(0,t,.014);
     node.stop(t+.075);
   }
+  // Decode just the selected vehicle while its four pieces are being placed.
+  const engines={
+    car:['car',1], police:['car',1.06], patrol:['car',.94], ambulance:['car',.96],
+    tractor:['tractor',1], roller:['tractor',.96], excavator:['tractor',1.04],
+    locomotive:['train',1]
+  };
+  let puzzleVoice=null, puzzleToken=0;
+  function preparePuzzle(id){
+    if(!engines[id])return;
+    const [name]=engines[id];
+    play(a=>{
+      const cache=samples, key='sfx-'+name;
+      if(cache.has(key))return;
+      cache.set(key,null);
+      fetch('/sfx/'+name+'.mp3').then(response=>{
+        if(!response.ok)throw Error('HTTP '+response.status);
+        return response.arrayBuffer();
+      }).then(bytes=>new Promise((resolve,reject)=>a.decodeAudioData(bytes,resolve,reject)))
+        .then(buffer=>cache.set(key,buffer))
+        .catch(error=>{cache.delete(key);warnOnce(key,error);});
+    });
+  }
+  function stopPuzzle(){
+    ++puzzleToken;
+    if(!puzzleVoice)return;
+    const {node,gain}=puzzleVoice;
+    puzzleVoice=null;
+    const now=node.context.currentTime;
+    gain.setTargetAtTime(0,now,.006);
+    node.stop(now+.035);
+  }
+  function puzzleSound(id,replay=false){
+    stopPuzzle();
+    const token=puzzleToken;
+    const [name,speed]=engines[id]||[];
+    const buffer=name && samples && samples.get('sfx-'+name);
+    if(!buffer){
+      if(replay)tap();else finish();
+      if(name)preparePuzzle(id);
+      return;
+    }
+    play(()=>{
+      if(token!==puzzleToken)return;
+      puzzleVoice=source(buffer,name==='train' ? .39 : .58,speed,replay?0:.1);
+      const voice=puzzleVoice, cleanup=voice.node.onended;
+      voice.node.onended=()=>{
+        if(puzzleVoice===voice)puzzleVoice=null;
+        cleanup();
+      };
+    });
+  }
   function silence() {
+    stopPuzzle();
     ++epoch;
     stopScrape();
     if(context && master){
@@ -304,8 +356,8 @@
   window.addEventListener('pageshow',recover);
   window.addEventListener('focus',recover);
   window.pequejuegosSounds={
+    preparePuzzle,puzzleSound,stopPuzzle,
     instrument,animal,chew,wash,tap,pickup,snap,correct,finish,wrongAnswer:()=>miss(true),backgroundError:()=>miss(false),
     startScrape,moveScrape,stopScrape,setEnabled,isEnabled:()=>enabled
   };
 })(window,document,navigator);
-
