@@ -271,7 +271,7 @@
   }
   // Decode just the selected vehicle while its four pieces are being placed.
   const engines={
-    car:['car',1], police:['car',1.06], patrol:['car',.94], ambulance:['car',.96],
+    car:['car',1], police:['car',1.06], patrol:['patrol',1], ambulance:['car',.96],
     tractor:['tractor',1], roller:['tractor',.96], excavator:['tractor',1.04],
     locomotive:['train',1]
   };
